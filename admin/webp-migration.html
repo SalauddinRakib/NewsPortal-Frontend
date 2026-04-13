@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebP Migration Tool - Admin</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1D75F0;
+            --accent-green: #8BC540;
+            --accent-red: #F52D56;
+            --bg-light: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-gray: #64748B;
+            --border-medium: #E2E8F0;
+            --radius-md: 10px;
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--bg-light);
+            padding-bottom: 20px;
+        }
+
+        .header i {
+            font-size: 32px;
+            color: var(--primary-blue);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-blue);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-gray);
+            margin-top: 5px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            background: #CBD5E1;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-container {
+            margin-top: 40px;
+            display: none;
+        }
+
+        .progress-bar-bg {
+            height: 12px;
+            background: var(--border-medium);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary-blue);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .log-container {
+            background: #0F172A;
+            color: #10B981;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            font-family: 'Consolas', monospace;
+            font-size: 13px;
+            height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .log-entry {
+            margin-bottom: 5px;
+        }
+
+        .log-time {
+            color: #64748B;
+            margin-right: 10px;
+        }
+
+        .log-error {
+            color: #F43F5E;
+        }
+
+        .log-success {
+            color: #34D399;
+        }
+
+        .log-info {
+            color: #38BDF8;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--text-gray);
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            color: var(--primary-blue);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <a href="dashboard.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+
+        <div class="header">
+            <i class="fas fa-magic"></i>
+            <div>
+                <h1>WebP Migration Tool</h1>
+                <p>Convert existing news images to high-performance WebP format to save space and speed up your site.
+                </p>
+            </div>
+        </div>
+
+        <div class="stat-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="statTotal">0</div>
+                <div class="stat-label">Total Articles</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statPending">0</div>
+                <div class="stat-label">Non-WebP Pending</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="statConverted">0</div>
+                <div class="stat-label">Already WebP</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="btnScan" class="btn btn-primary" onclick="scanArticles()">
+                <i class="fas fa-search"></i> Scan for Images
+            </button>
+            <button id="btnStart" class="btn btn-primary" onclick="startMigration()" disabled>
+                <i class="fas fa-play"></i> Start Migration
+            </button>
+        </div>
+
+        <div id="progressContainer" class="progress-container">
+            <div style="display: flex; justify-content: space-between;">
+                <span id="progressText">Processing articles...</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div id="progressBar" class="progress-bar-fill"></div>
+            </div>
+            <div class="log-container" id="logContainer">
+                <div class="log-entry log-info"><span class="log-time">[System]</span> Ready to scan.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'https://globaltimesbd.com';
+        let pendingArticles = [];
+        let totalToProcess = 0;
+        let processedCount = 0;
+        let isRunning = false;
+
+        async function getAuthHeaders() {
+            const token = localStorage.getItem('token');
+            return {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            };
+        }
+
+        function log(message, type = 'info') {
+            const logContainer = document.getElementById('logContainer');
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${type}`;
+            const time = new Date().toLocaleTimeString();
+            entry.innerHTML = `<span class="log-time">[${time}]</span> ${message}`;
+            logContainer.appendChild(entry);
+            logContainer.scrollTop = logContainer.scrollHeight;
+        }
+
+        async function scanArticles() {
+            const btnScan = document.getElementById('btnScan');
+            btnScan.disabled = true;
+            btnScan.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Scanning...';
+
+            log('Starting scan of all news articles...', 'info');
+            document.getElementById('progressContainer').style.display = 'block';
+
+            try {
+                // Fetch all news for admin (larger page size to get all)
+                const response = await fetch(`${API_BASE_URL}/api/news/admin?page=1&pageSize=1000`, {
+                    headers: await getAuthHeaders()
+                });
+
+                if (!response.ok) throw new Error('Failed to fetch articles');
+
+                const data = await response.json();
+                const newsList = data.news || data.items || data || [];
+
+                document.getElementById('statTotal').textContent = newsList.length;
+
+                pendingArticles = newsList.filter(n => {
+                    const url = n.imageUrl || n.ImageUrl;
+                    return url && !url.toLowerCase().endsWith('.webp') && !url.includes('youtube.com');
+                });
+
+                const alreadyWebP = newsList.length - pendingArticles.length;
+                document.getElementById('statPending').textContent = pendingArticles.length;
+                document.getElementById('statConverted').textContent = alreadyWebP;
+
+                log(`Scan complete. Found ${newsList.length} total articles, ${pendingArticles.length} need conversion.`, 'success');
+
+                if (pendingArticles.length > 0) {
+                    document.getElementById('btnStart').disabled = false;
+                } else {
+                    log('All images are already in WebP format!', 'success');
+                }
+
+            } catch (error) {
+                log('Error during scan: ' + error.message, 'error');
+            } finally {
+                btnScan.disabled = false;
+                btnScan.innerHTML = '<i class="fas fa-search"></i> Scan for Images';
+            }
+        }
+
+        async function startMigration() {
+            if (isRunning) return;
+            isRunning = true;
+            document.getElementById('btnStart').disabled = true;
+            document.getElementById('btnScan').disabled = true;
+
+            totalToProcess = pendingArticles.length;
+            processedCount = 0;
+
+            log(`Starting migration of ${totalToProcess} images...`, 'info');
+
+            for (const article of pendingArticles) {
+                if (!isRunning) break;
+
+                try {
+                    await processArticle(article);
+                } catch (error) {
+                    log(`Failed to process News ID ${article.newsId}: ${error.message}`, 'error');
+                }
+
+                processedCount++;
+                updateProgress();
+            }
+
+            log('All pending migrations completed.', 'success');
+            isRunning = false;
+            document.getElementById('btnScan').disabled = false;
+        }
+
+        async function processArticle(article) {
+            const newsId = article.newsId || article.NewsId;
+            const originalUrl = article.imageUrl || article.ImageUrl;
+
+            log(`Processing article: "${article.title.substring(0, 30)}..." (ID: ${newsId})`, 'info');
+
+            // 1. Download the image
+            let fullUrl = originalUrl;
+            if (!originalUrl.startsWith('http')) {
+                fullUrl = `${API_BASE_URL}${originalUrl.startsWith('/') ? '' : '/'}${originalUrl}`;
+            }
+
+            const response = await fetch(fullUrl);
+            if (!response.ok) throw new Error(`Could not download image from ${fullUrl}`);
+
+            const blob = await response.blob();
+            const originalFile = new File([blob], "image.jpg", { type: blob.type });
+
+            // 2. Convert to WebP
+            log(`Converting image to WebP...`, 'info');
+            const webpFile = await convertToWebP(originalFile);
+
+            // 3. Upload to server
+            log(`Uploading WebP version...`, 'info');
+            const uploadFormData = new FormData();
+            uploadFormData.append('file', webpFile);
+
+            const uploadResponse = await fetch(`${API_BASE_URL}/api/upload/image`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${localStorage.getItem('token')}`
+                },
+                body: uploadFormData
+            });
+
+            if (!uploadResponse.ok) throw new Error('Upload failed');
+            const uploadResult = await uploadResponse.json();
+            const newWebPUrl = uploadResult.url;
+
+            // 4. Update Database
+            log(`Updating database for ID ${newsId}...`, 'success');
+
+            // We need the full existing data to NOT lose other fields
+            const newsDetailResponse = await fetch(`${API_BASE_URL}/api/news/${newsId}?includeUnpublished=true`, {
+                headers: await getAuthHeaders()
+            });
+            const existingData = await newsDetailResponse.json();
+
+            const updatePayload = {
+                ...existingData,
+                imageUrl: newWebPUrl,
+                ImageUrl: newWebPUrl
+            };
+
+            const updateResponse = await fetch(`${API_BASE_URL}/api/news/${newsId}`, {
+                method: 'PUT',
+                headers: await getAuthHeaders(),
+                body: JSON.stringify(updatePayload)
+            });
+
+            if (!updateResponse.ok) {
+                const errorText = await updateResponse.text();
+                throw new Error(`DB update failed: ${errorText}`);
+            }
+
+            log(`Successfully migrated News ID ${newsId} to WebP.`, 'success');
+        }
+
+        async function convertToWebP(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = function (event) {
+                    const img = new Image();
+                    img.crossOrigin = "anonymous";
+                    img.src = event.target.result;
+                    img.onload = function () {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0);
+                        canvas.toBlob((blob) => {
+                            if (!blob) return reject(new Error('Canvas conversion failed'));
+                            const newFile = new File([blob], 'image.webp', { type: 'image/webp' });
+                            resolve(newFile);
+                        }, 'image/webp', 0.85);
+                    };
+                    img.onerror = () => reject(new Error('Image failed to load for conversion'));
+                };
+            });
+        }
+
+        function updateProgress() {
+            const percent = Math.round((processedCount / totalToProcess) * 100);
+            document.getElementById('progressBar').style.width = `${percent}%`;
+            document.getElementById('progressPercent').textContent = `${percent}%`;
+            document.getElementById('progressText').textContent = `Processed ${processedCount} of ${totalToProcess} articles`;
+        }
+    </script>
+</body>
+
+</html>

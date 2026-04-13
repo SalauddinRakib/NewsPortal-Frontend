@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - AHMEDNEWS Portal</title>
+    <link rel="icon" href="../logo/news.png" type="image/png" />
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+    <style>
+        /* Modern Professional Dashboard Styles */
+        :root {
+            --primary-blue: #1D75F0;
+            --primary-dark: #0A5ECD;
+            --accent-red: #F52D56;
+            --accent-green: #8BC540;
+            --light-blue: #6FB9F0;
+            --text-dark: #1A1A1A;
+            --text-gray: #5A5A5A;
+            --text-light: #8A8A8A;
+            --bg-white: #FFFFFF;
+            --bg-light: #F8FAFC;
+            --bg-gray: #F1F5F9;
+            --border-light: #E2E8F0;
+            --border-medium: #CBD5E1;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            height: 70px;
+        }
+
+        /* Logo Container */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-img {
+            width: 207px;
+            height: 90px;
+            object-fit: contain;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .admin-badge {
+            background: linear-gradient(135deg, var(--accent-red), #FF6B8B);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-left: 10px;
+        }
+
+        /* Navigation */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2px;
+            background: var(--bg-light);
+            border-radius: var(--radius-md);
+            padding: 4px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            font-size: 14px;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            background: var(--bg-gray);
+            color: var(--text-dark);
+        }
+
+        .nav-links a.active {
+            background: var(--primary-blue);
+            color: white;
+            font-weight: 600;
+        }
+
+        .nav-links a i {
+            font-size: 16px;
+        }
+
+        /* User Menu */
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-red));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-role {
+            color: var(--text-light);
+            font-size: 12px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            color: white;
+            box-shadow: 0 2px 8px rgba(29, 117, 240, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(29, 117, 240, 0.3);
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+        }
+
+        .btn-secondary {
+            background: var(--bg-gray);
+            color: var(--text-dark);
+            border: 1px solid var(--border-medium);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-light);
+            border-color: var(--border-medium);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--accent-red), #FF6B8B);
+            color: white;
+            box-shadow: 0 2px 8px rgba(245, 45, 86, 0.2);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(245, 45, 86, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+
+        .btn-lg {
+            padding: 14px 28px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        main {
+            padding: 32px 0;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Dashboard Header - LOGO ADDED */
+        .dashboard-header {
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .dashboard-header-logo {
+            width: 120px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 8px;
+            padding: 8px;
+            background: var(--bg-white);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+        }
+
+        .dashboard-title {
+            flex: 1;
+        }
+
+        .dashboard-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dashboard-header p {
+            color: var(--text-gray);
+            font-size: 16px;
+            max-width: 600px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-blue);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-blue), var(--accent-red));
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--bg-gray), white);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 4px 8px;
+            border-radius: 20px;
+            background: rgba(139, 197, 64, 0.1);
+            color: var(--accent-green);
+        }
+
+        .stat-trend.down {
+            background: rgba(245, 45, 86, 0.1);
+            color: var(--accent-red);
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Quick Actions */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .section-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        /* Recent News - PHOTO SUPPORT ADDED */
+        .recent-news-item {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            transition: all 0.2s ease;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .recent-news-item:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+            border-left-color: var(--accent-red);
+        }
+
+        .news-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .news-thumbnail {
+            width: 100px;
+            height: 70px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--bg-gray), white);
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .news-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .news-thumbnail .default-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--primary-blue);
+            font-size: 24px;
+        }
+
+        .news-details {
+            flex: 1;
+        }
+
+        .news-details h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+
+        .news-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .news-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .news-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Login Section */
+        .login-section {
+            max-width: 480px;
+            margin: 80px auto;
+            padding: 48px;
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        .login-logo {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-red));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 auto 32px;
+            box-shadow: 0 8px 24px rgba(29, 117, 240, 0.2);
+        }
+
+        .login-section h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .login-section p {
+            color: var(--text-gray);
+            margin-bottom: 32px;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border-medium);
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            transition: all 0.2s ease;
+            background: var(--bg-white);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(29, 117, 240, 0.1);
+        }
+
+        .error-message {
+            color: var(--accent-red);
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .api-error {
+            background: rgba(245, 45, 86, 0.1);
+            color: var(--accent-red);
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            margin-top: 20px;
+            border-left: 4px solid var(--accent-red);
+            display: none;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        /* Loading States */
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-gray);
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            margin-left: 10px;
+            border: 3px solid var(--border-light);
+            border-top-color: var(--primary-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Empty States */
+        .empty-state {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--text-gray);
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .navbar {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 16px 0;
+                gap: 16px;
+            }
+
+            .logo-container {
+                order: 1;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                margin-top: 12px;
+            }
+
+            .user-menu {
+                order: 2;
+            }
+
+            .logo-img {
+                width: 180px;
+                height: 78px;
+            }
+
+            .dashboard-header-logo {
+                width: 100px;
+                height: 50px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                overflow-x: auto;
+                padding: 4px 8px;
+                justify-content: flex-start;
+            }
+
+            .nav-links a {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .recent-news-item {
+                flex-direction: column;
+                gap: 16px;
+                align-items: stretch;
+            }
+
+            .news-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .news-thumbnail {
+                width: 100%;
+                height: 120px;
+            }
+
+            .news-actions {
+                justify-content: center;
+            }
+
+            .login-section {
+                margin: 40px 20px;
+                padding: 32px 24px;
+            }
+
+            .logo-img {
+                width: 150px;
+                height: 65px;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .dashboard-header-logo {
+                width: 80px;
+                height: 40px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .user-profile {
+                display: none;
+            }
+
+            .dashboard-header h1 {
+                font-size: 24px;
+            }
+
+            .stat-value {
+                font-size: 28px;
+            }
+
+            .logo-img {
+                width: 120px;
+                height: 52px;
+            }
+
+            .dashboard-header-logo {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Professional Header with Logo -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo-container">
+                    <a href="../index.html" class="logo-link">
+                        <img src="../logo/news.png" alt="AHMEDNEWS" class="logo-img">
+                    </a>
+                    <div class="admin-badge">ADMIN</div>
+                </div>
+
+                <ul class="nav-links" id="navLinks" style="display: none;">
+                    <li><a href="dashboard.html" class="active"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                    <li><a href="manage-news.html"><i class="fas fa-newspaper"></i> News-Management</a></li>
+                    <li><a href="categories.html"><i class="fas fa-folder"></i> Categories</a></li>
+                    <li><a href="role.html"><i class="fas fa-user-shield"></i> Roles</a></li>
+                    <li><a href="webp-migration.html"><i class="fas fa-magic"></i> WebP-Migration</a></li>
+                    <li><a href="../index.html"><i class="fas fa-external-link-alt"></i> View Site</a></li>
+                </ul>
+
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <div class="user-profile">
+                        <div class="avatar" id="adminAvatar">A</div>
+                        <div class="user-info">
+                            <span class="user-name" id="adminName">Admin User</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                    <button onclick="adminLogout()" class="btn btn-danger btn-sm">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <div class="login-section" id="loginSection">
+        <div class="login-logo">
+            <i class="fas fa-shield-alt"></i>
+        </div>
+        <h2>Admin Portal</h2>
+        <p>Enter your credentials to access the dashboard</p>
+
+        <form id="dashboardLoginForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" class="form-control" placeholder="admin@example.com" required>
+                <div class="error-message" id="emailError"></div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                <div class="error-message" id="passwordError"></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                <i class="fas fa-lock"></i> Sign In
+            </button>
+            <div class="api-error" id="loginError"></div>
+        </form>
+
+        <div style="margin-top: 32px;">
+            <a href="../index.html" class="btn btn-secondary" style="width: 100%;">
+                <i class="fas fa-arrow-left"></i> Return to Main Site
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Content -->
+    <main id="mainContent" style="display: none;">
+        <div class="container" id="dashboardContent">
+            <!-- Dashboard Header WITH LOGO -->
+            <div class="dashboard-header">
+                <img src="../logo/news.png" alt="AHMEDNEWS Logo" class="dashboard-header-logo">
+                <div class="dashboard-title">
+                    <h1>Dashboard Overview</h1>
+                    <p>Welcome back! Here's what's happening with your news portal today.</p>
+                </div>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <span class="stat-trend">
+                            <i class="fas fa-arrow-up"></i> 12%
+                        </span>
+                    </div>
+                    <div class="stat-value" id="totalNews">0</div>
+                    <div class="stat-label">Total News Articles</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-folder"></i>
+                        </div>
+                        <span class="stat-trend">
+                            <i class="fas fa-plus"></i> 3
+                        </span>
+                    </div>
+                    <div class="stat-value" id="totalCategories">0</div>
+                    <div class="stat-label">Active Categories</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <span class="stat-trend down">
+                            <i class="fas fa-arrow-down"></i> 2%
+                        </span>
+                    </div>
+                    <div class="stat-value" id="totalUsers">0</div>
+                    <div class="stat-label">Registered Users</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <span class="stat-trend">
+                            <i class="fas fa-chart-line"></i> Live
+                        </span>
+                    </div>
+                    <div class="stat-value" id="totalVisitors">0</div>
+                    <div class="stat-label">Website Visitors</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="section-header">
+                <h2>Quick Actions</h2>
+                <button onclick="refreshDashboard()" class="btn btn-secondary btn-sm">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+
+            <div class="action-buttons">
+                <a href="manage-news.html?action=create" class="btn btn-primary btn-lg">
+                    <i class="fas fa-plus"></i> Add New News
+                </a>
+                <a href="categories.html?action=create" class="btn btn-primary btn-lg">
+                    <i class="fas fa-folder-plus"></i> Add New Category
+                </a>
+                <a href="manage-news.html" class="btn btn-outline btn-lg">
+                    <i class="fas fa-edit"></i> Manage News
+                </a>
+            </div>
+
+            <!-- Recent News -->
+            <div class="section-header">
+                <h2>Recent News Articles</h2>
+                <a href="manage-news.html" class="btn btn-secondary btn-sm">
+                    View All <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div id="recentNewsList">
+                <div class="loading">Loading recent news...</div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const API_BASE_URL = 'https://globaltimesbd.com';
+
+        // Helper function to get image URL
+        function getNewsImageUrl(item) {
+            if (!item) return '';
+
+            const imagePath = item.imageUrl || item.ImageUrl || item.imagePath || item.ImagePath;
+            if (!imagePath) {
+                return '';
+            }
+
+            if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+                return imagePath;
+            }
+
+            if (imagePath.includes('youtube.com') || imagePath.includes('youtu.be')) {
+                return '';
+            }
+
+            if (imagePath.startsWith('Uploads/')) {
+                return `${API_BASE_URL}/${imagePath}`;
+            } else if (imagePath.startsWith('/Uploads/')) {
+                return `${API_BASE_URL}${imagePath}`;
+            } else if (!imagePath.includes('/')) {
+                return `${API_BASE_URL}/Uploads/Images/${imagePath}`;
+            } else {
+                return `${API_BASE_URL}/${imagePath}`;
+            }
+        }
+
+        // Professional Notification System
+        function showNotification(message, type = 'info') {
+            const existing = document.querySelector('.notification-toast');
+            if (existing) existing.remove();
+
+            const colors = {
+                'success': { bg: 'linear-gradient(135deg, #8BC540, #A5D364)', icon: 'fa-check-circle' },
+                'error': { bg: 'linear-gradient(135deg, #F52D56, #FF6B8B)', icon: 'fa-exclamation-circle' },
+                'info': { bg: 'linear-gradient(135deg, #1D75F0, #6FB9F0)', icon: 'fa-info-circle' }
+            };
+
+            const notification = document.createElement('div');
+            notification.className = 'notification-toast';
+            notification.style.cssText = `
+                position: fixed;
+                top: 24px;
+                right: 24px;
+                padding: 16px 20px;
+                background: ${colors[type].bg};
+                color: white;
+                border-radius: var(--radius-md);
+                box-shadow: var(--shadow-lg);
+                z-index: 9999;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                animation: slideInRight 0.3s ease, fadeOut 0.3s ease 4.7s;
+                max-width: 400px;
+            `;
+
+            notification.innerHTML = `
+                <i class="fas ${colors[type].icon}" style="font-size: 20px;"></i>
+                <div style="flex: 1; font-size: 14px; font-weight: 500;">${message}</div>
+            `;
+
+            document.body.appendChild(notification);
+
+            if (!document.getElementById('notification-animations')) {
+                const style = document.createElement('style');
+                style.id = 'notification-animations';
+                style.textContent = `
+                    @keyframes slideInRight {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes fadeOut {
+                        from { opacity: 1; }
+                        to { opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.animation = 'fadeOut 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        // Enhanced Authentication Check
+        function checkAdminAccess() {
+            try {
+                const token = localStorage.getItem('token');
+                if (!token) return false;
+
+                const userData = localStorage.getItem('user');
+                if (!userData) {
+                    localStorage.removeItem('token');
+                    return false;
+                }
+
+                const user = JSON.parse(userData);
+                const hasAdminRole = user.roles && Array.isArray(user.roles) && user.roles.includes('Admin');
+                if (!hasAdminRole) {
+                    showNotification('Access Denied: Admin privileges required', 'error');
+                    return false;
+                }
+
+                return true;
+            } catch (error) {
+                console.error('Authentication check failed:', error);
+                localStorage.clear();
+                return false;
+            }
+        }
+
+        // Professional Admin Logout
+        function adminLogout() {
+            showNotification('Logging out...', 'info');
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            setTimeout(() => {
+                initializeDashboard();
+                showNotification('Successfully logged out', 'success');
+            }, 1000);
+        }
+
+        // Get Auth Headers
+        function getAuthHeaders() {
+            const token = localStorage.getItem('token');
+            return {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/json'
+            };
+        }
+
+        // Enhanced API Fetch
+        async function apiFetch(url, options = {}) {
+            const defaultOptions = {
+                headers: getAuthHeaders(),
+                mode: 'cors'
+            };
+
+            const config = { ...defaultOptions, ...options };
+
+            try {
+                const response = await fetch(url, config);
+
+                if (response.status === 401) {
+                    showNotification('Session expired. Please login again.', 'error');
+                    adminLogout();
+                    throw new Error('Authentication required');
+                }
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('API Error Response:', errorText);
+                    throw new Error(`Request failed with status ${response.status}`);
+                }
+
+                const contentType = response.headers.get('content-type');
+                if (contentType && contentType.includes('application/json')) {
+                    return await response.json();
+                }
+
+                return {};
+            } catch (error) {
+                console.error('API Request Failed:', error);
+                throw error;
+            }
+        }
+
+        // Enhanced Login Handler
+        document.getElementById('dashboardLoginForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+            const submitBtn = this.querySelector('button');
+
+            errorDiv.style.display = 'none';
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/Auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const responseText = await response.text();
+                let result = {};
+
+                try {
+                    result = responseText ? JSON.parse(responseText) : {};
+                } catch (e) {
+                    console.error('Failed to parse response as JSON:', e);
+                }
+
+                if (response.ok) {
+                    if (result.user?.roles?.includes('Admin')) {
+                        localStorage.setItem('token', result.token);
+                        localStorage.setItem('user', JSON.stringify(result.user));
+
+                        showNotification('Welcome back, Admin!', 'success');
+
+                        setTimeout(() => {
+                            initializeDashboard();
+                        }, 1000);
+                    } else {
+                        throw new Error('Administrator access required');
+                    }
+                } else {
+                    const errorMsg = result.message || result.title || (response.status === 401 ? 'Invalid email or password' : 'Authentication failed');
+                    throw new Error(errorMsg);
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                errorDiv.textContent = error.message;
+                errorDiv.style.display = 'block';
+
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-lock"></i> Sign In';
+            }
+        });
+
+        // Initialize Dashboard
+        async function initializeDashboard() {
+            const isAdmin = checkAdminAccess();
+            const loginSection = document.getElementById('loginSection');
+            const mainContent = document.getElementById('mainContent');
+            const userMenu = document.getElementById('userMenu');
+            const navLinks = document.getElementById('navLinks');
+
+            if (isAdmin) {
+                loginSection.style.display = 'none';
+                mainContent.style.display = 'block';
+                userMenu.style.display = 'flex';
+                navLinks.style.display = 'flex';
+
+                // Update User Info
+                try {
+                    const userData = JSON.parse(localStorage.getItem('user'));
+                    if (userData) {
+                        const adminName = userData.firstName || userData.userName || userData.email?.split('@')[0] || 'Admin';
+                        document.getElementById('adminName').textContent = adminName;
+
+                        const avatar = document.getElementById('adminAvatar');
+                        avatar.textContent = adminName.charAt(0).toUpperCase();
+
+                        const colors = ['#1D75F0', '#F52D56', '#8BC540', '#6FB9F0', '#9C27B0'];
+                        avatar.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    }
+                } catch (error) {
+                    console.error('Error updating user info:', error);
+                }
+
+                await loadDashboardStats();
+                await loadRecentNews();
+            } else {
+                loginSection.style.display = 'block';
+                mainContent.style.display = 'none';
+                userMenu.style.display = 'none';
+                navLinks.style.display = 'none';
+            }
+        }
+
+        // Load Dashboard Statistics
+        async function loadDashboardStats() {
+            try {
+                // News Count
+                const newsData = await apiFetch(`${API_BASE_URL}/api/news?page=1&pageSize=1`);
+                document.getElementById('totalNews').textContent =
+                    (newsData.pagination?.totalCount || 0).toLocaleString();
+
+                // Categories Count
+                const categories = await apiFetch(`${API_BASE_URL}/api/categories`);
+                document.getElementById('totalCategories').textContent =
+                    (categories.length || 0).toLocaleString();
+
+                // Users Count
+                try {
+                    const users = await apiFetch(`${API_BASE_URL}/api/Users`);
+                    document.getElementById('totalUsers').textContent =
+                        (users.length || 0).toLocaleString();
+                } catch (e) {
+                    console.warn('Could not fetch users:', e);
+                    document.getElementById('totalUsers').textContent = 'N/A';
+                }
+
+                // Website Visitors Count
+                try {
+                    const visitorsData = await apiFetch(`${API_BASE_URL}/api/Visitors/Count`);
+                    document.getElementById('totalVisitors').textContent =
+                        (visitorsData.totalVisitors || 0).toLocaleString();
+                } catch (e) {
+                    console.warn('Could not fetch visitors:', e);
+                    document.getElementById('totalVisitors').textContent = '0';
+                }
+
+            } catch (error) {
+                console.error('Error loading dashboard stats:', error);
+                showNotification('Failed to load dashboard statistics', 'error');
+            }
+        }
+
+        // Load Recent News WITH PHOTOS
+        async function loadRecentNews() {
+            const container = document.getElementById('recentNewsList');
+
+            try {
+                // Use Admin API to get translations
+                const data = await apiFetch(`${API_BASE_URL}/api/news/admin?page=1&pageSize=5`);
+
+                let newsArray = [];
+                if (Array.isArray(data)) {
+                    newsArray = data;
+                } else if (data.news) {
+                    newsArray = data.news;
+                } else if (data.items) {
+                    newsArray = data.items;
+                }
+
+                if (newsArray.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h3>No News Articles</h3>
+                            <p>Start by creating your first news article</p>
+                            <a href="manage-news.html?action=create" class="btn btn-primary" style="margin-top: 16px;">
+                                <i class="fas fa-plus"></i> Create News
+                            </a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                container.innerHTML = newsArray.map(item => {
+                    const imageUrl = getNewsImageUrl(item);
+                    const hasImage = imageUrl && imageUrl !== '';
+                    const title = item.title || item.Title || 'Untitled Article';
+                    const category = item.category?.name || item.categoryName || 'Uncategorized';
+                    const date = item.createdAt ? new Date(item.createdAt).toLocaleDateString() : 'N/A';
+                    const newsId = item.newsId || item.id;
+
+                    // Improved Bangla title detection
+                    const banglaTitle = item.banglaTitle ||
+                        (item.banglaTranslation && item.banglaTranslation.title) ||
+                        (item.BanglaTranslation && item.BanglaTranslation.Title) || '';
+
+                    return `
+                    <div class="recent-news-item">
+                        <div class="news-content">
+                            <div class="news-thumbnail">
+                                ${hasImage ?
+                            `<img src="${imageUrl}" alt="${title}" onerror="this.parentElement.innerHTML='<i class=\"fas fa-newspaper default-icon\"></i>';">` :
+                            `<i class="fas fa-newspaper default-icon"></i>`
+                        }
+                            </div>
+                            <div class="news-details">
+                                <h4 class="english-title" style="font-weight: 600; color: #333;">${title}</h4>
+                                ${banglaTitle ?
+                            `<h4 class="bangla-title" style="font-family: 'SolaimanLipi', sans-serif; color: #666; font-size: 0.95em; margin-top: 5px; font-weight: 500;">${banglaTitle}</h4>` :
+                            ''}
+                                <div class="news-meta" style="margin-top: 8px;">
+                                    <span><i class="fas fa-folder"></i> ${category}</span>
+                                    <span><i class="fas fa-calendar"></i> ${date}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="news-actions">
+                            <button onclick="editNews(${newsId})" class="btn btn-primary btn-sm">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button onclick="viewNews(${newsId})" class="btn btn-secondary btn-sm">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                        </div>
+                    </div>
+                    `;
+                }).join('');
+
+            } catch (error) {
+                console.error('Error loading recent news:', error);
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <h3>Unable to Load News</h3>
+                        <p>There was an error fetching recent articles</p>
+                        <button onclick="loadRecentNews()" class="btn btn-primary" style="margin-top: 16px;">
+                            <i class="fas fa-redo"></i> Try Again
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // Navigation Functions
+        function editNews(id) {
+            window.location.href = `manage-news.html?action=edit&id=${id}`;
+        }
+
+        function viewNews(id) {
+            window.open(`../news-detail.html?id=${id}`, '_blank');
+        }
+
+        function refreshDashboard() {
+            showNotification('Refreshing dashboard data...', 'info');
+            initializeDashboard();
+        }
+
+        // Initialize on Page Load
+        document.addEventListener('DOMContentLoaded', function () {
+            initializeDashboard();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n-title="pageTitle">Global Times BD - Login</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="icon" href="./logo/news.png" type="image/png" />
+    <style>
+        /* ========== CSS Variables - News Global Times BD Brand Colors ========== */
+        :root {
+            /* Primary Brand Colors (from your globe/ribbon logo) */
+            --brand-green: #8BC34A;
+            /* Grass Green - Globe Landmasses */
+            --brand-blue: #42A5F5;
+            /* Sky Blue - Globe Oceans */
+            --brand-navy: #0D47A1;
+            /* Dark Blue - Ribbon Shading */
+            --brand-red: #C2185B;
+            /* Dark Red - Ribbon Shading */
+
+            /* Derived Colors */
+            --brand-green-dark: #689F38;
+            /* Darker Green */
+            --brand-green-light: #9CCC65;
+            /* Lighter Green */
+            --brand-blue-dark: #1976D2;
+            /* Darker Blue */
+            --brand-blue-light: #64B5F6;
+            /* Lighter Blue */
+            --brand-navy-dark: #0a3066;
+            /* Darker Navy */
+            --brand-navy-light: #1565C0;
+            /* Lighter Navy */
+            --brand-red-dark: #AD1457;
+            /* Darker Red */
+            --brand-red-light: #D81B60;
+            /* Lighter Red */
+
+            /* Neutral Colors */
+            --text-dark: #1A1A1A;
+            /* Primary Text */
+            --text-medium: #4A4A4A;
+            /* Secondary Text */
+            --text-light: #6B7280;
+            /* Muted Text */
+            --text-white: #FFFFFF;
+            /* White Text */
+
+            /* Background Colors */
+            --bg-white: #FFFFFF;
+            /* White Background */
+            --bg-light: #F8F9FA;
+            /* Light Gray Background */
+            --bg-gray: #F1F2F6;
+            /* Gray Background */
+            --bg-dark: #0F172A;
+            /* Dark Background */
+
+            /* UI Colors */
+            --border-light: #E5E7EB;
+            /* Light Border */
+            --border-medium: #D1D5DB;
+            /* Medium Border */
+            --border-dark: #9CA3AF;
+            /* Dark Border */
+
+            /* Effects */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+            /* Layout */
+            --radius-sm: 6px;
+            --radius: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --header-height: 90px;
+            --container-width: 1280px;
+
+            /* Status Colors */
+            --success: #4CAF50;
+            --error: #F44336;
+            --warning: #FF9800;
+            --info: #2196F3;
+        }
+
+        /* ========== Reset & Base ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== Typography ========== */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--brand-navy);
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--brand-navy);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--brand-navy);
+        }
+
+        p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-medium);
+        }
+
+        a {
+            color: var(--brand-navy);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--brand-red);
+            text-decoration: underline;
+        }
+
+        /* ========== Header ========== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--bg-white);
+            border-bottom: 3px solid var(--brand-green);
+            height: var(--header-height);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+        }
+
+        .header .container {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            height: 100%;
+            padding: 5px 0;
+        }
+
+        .logo-image-wrapper {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 90px;
+            width: auto;
+        }
+
+        .logo-image {
+            height: 90px;
+            width: auto;
+            max-width: none;
+            object-fit: contain;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .logo-image:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        .logo-text-container,
+        .logo-fallback {
+            display: none;
+        }
+
+        /* Language Selector */
+        .language-selector {
+            margin-left: auto;
+            margin-right: 1rem;
+        }
+
+        .language-selector select {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            background: var(--bg-white);
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .language-selector select:focus {
+            border-color: var(--brand-navy);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.1);
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--text-dark);
+            padding: 0.5rem 0;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--brand-red);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--brand-red);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--brand-navy);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* ========== Main Content - CENTERED ========== */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            background: linear-gradient(135deg, rgba(13, 71, 161, 0.05) 0%, rgba(66, 165, 245, 0.05) 100%);
+            min-height: calc(100vh - var(--header-height) - 120px);
+            width: 100%;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .auth-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 2.5rem;
+            width: 100%;
+            border: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--brand-navy) 0%, var(--brand-red) 100%);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-header h2 {
+            color: var(--brand-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-header p {
+            color: var(--text-medium);
+        }
+
+        /* ========== Auth Tabs ========== */
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--border-light);
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            overflow: hidden;
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            font-weight: 600;
+            color: var(--text-medium);
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--bg-light);
+            border-bottom: 3px solid transparent;
+        }
+
+        .auth-tab.active {
+            color: var(--brand-red);
+            background: var(--bg-white);
+            border-bottom-color: var(--brand-red);
+        }
+
+        .auth-tab:hover:not(.active) {
+            color: var(--brand-navy);
+            background: rgba(66, 165, 245, 0.05);
+        }
+
+        /* ========== Forms ========== */
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-size: 0.875rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            font-size: 0.9375rem;
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+            background: var(--bg-white);
+            color: var(--text-dark);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--brand-navy);
+            box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.1);
+        }
+
+        .form-control.error {
+            border-color: var(--error);
+            background: rgba(244, 67, 54, 0.05);
+        }
+
+        .form-control.success {
+            border-color: var(--success);
+            background: rgba(76, 175, 80, 0.05);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .input-with-icon input {
+            padding-left: 3rem;
+        }
+
+        .input-with-icon input:focus+i {
+            color: var(--brand-navy);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            padding: 0.25rem;
+        }
+
+        .password-toggle:hover {
+            color: var(--brand-navy);
+        }
+
+        .form-error {
+            color: var(--error);
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+            font-weight: 500;
+        }
+
+        .form-error.show {
+            display: block;
+            animation: slideDown 0.2s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-info {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+            line-height: 1.5;
+        }
+
+        /* ========== Form Check/Checkbox - FIXED ========== */
+        .form-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-check input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--brand-red);
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+        }
+
+        .form-check label {
+            font-size: 0.875rem;
+            color: var(--text-medium);
+            cursor: pointer;
+            user-select: none;
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        .form-check label a {
+            color: var(--brand-navy);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline;
+        }
+
+        .form-check label a:hover {
+            color: var(--brand-red);
+            text-decoration: underline;
+        }
+
+        .terms-text {
+            display: inline;
+            font-size: 0.875rem;
+            color: var(--text-medium);
+        }
+
+        /* ========== Buttons ========== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.9375rem;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--brand-red);
+            color: var(--text-white);
+            border-color: var(--brand-red);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--brand-red-dark);
+            border-color: var(--brand-red-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--brand-navy);
+            border-color: var(--brand-navy);
+        }
+
+        .btn-outline:hover {
+            background: var(--brand-navy);
+            color: var(--text-white);
+            border-color: var(--brand-navy);
+            transform: translateY(-2px);
+        }
+
+        .btn-google {
+            background: var(--bg-white);
+            color: var(--text-dark);
+            border: 2px solid var(--border-light);
+        }
+
+        .btn-google:hover {
+            background: var(--bg-light);
+            border-color: var(--border-medium);
+            transform: translateY(-2px);
+        }
+
+        .btn-loading {
+            position: relative;
+            color: transparent !important;
+        }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--text-white);
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .btn-google .btn-loading::after {
+            border: 2px solid var(--brand-navy);
+            border-top-color: transparent;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ========== Messages & Alerts ========== */
+        .alert {
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            display: none;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+
+        .alert.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        .alert-success {
+            background: rgba(76, 175, 80, 0.1);
+            border-color: rgba(76, 175, 80, 0.2);
+            color: var(--success);
+        }
+
+        .alert-error {
+            background: rgba(244, 67, 54, 0.1);
+            border-color: rgba(244, 67, 54, 0.2);
+            color: var(--error);
+        }
+
+        .alert-info {
+            background: rgba(33, 150, 243, 0.1);
+            border-color: rgba(33, 150, 243, 0.2);
+            color: var(--info);
+        }
+
+        /* ========== Divider ========== */
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            color: var(--text-light);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-light);
+        }
+
+        .divider span {
+            padding: 0 1rem;
+        }
+
+        /* ========== Auth Footer ========== */
+        .auth-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-medium);
+            font-size: 0.875rem;
+        }
+
+        .auth-footer p {
+            margin-bottom: 0;
+        }
+
+        .auth-footer a {
+            color: var(--brand-navy);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            color: var(--brand-red);
+            text-decoration: underline;
+        }
+
+        /* ========== Footer ========== */
+        .footer {
+            background: var(--brand-navy);
+            color: var(--text-white);
+            padding: 2rem 0;
+            margin-top: auto;
+            border-top: 3px solid var(--brand-green);
+        }
+
+        .footer .container {
+            text-align: center;
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: var(--brand-green-light);
+            text-decoration: none;
+        }
+
+        /* ========== Responsive Design ========== */
+        @media (max-width: 1024px) {
+            .nav {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 80%;
+                height: 100vh;
+                background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue) 100%);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 2rem;
+                transition: left 0.3s ease;
+                box-shadow: var(--shadow-lg);
+                z-index: 1001;
+            }
+
+            .nav.active {
+                left: 0;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+                width: 100%;
+            }
+
+            .nav-link {
+                color: var(--text-white);
+            }
+
+            .nav-link:hover,
+            .nav-link.active {
+                color: var(--brand-green);
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .logo-image-wrapper {
+                height: 75px;
+            }
+
+            .logo-image {
+                height: 75px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .auth-card {
+                padding: 2rem 1.5rem;
+                margin: 0 auto;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.75rem;
+            }
+
+            .logo-image-wrapper {
+                height: 60px;
+            }
+
+            .logo-image {
+                height: 60px;
+            }
+
+            .nav {
+                gap: 1rem;
+            }
+
+            .main-content {
+                padding: 1.5rem 1rem;
+            }
+
+            /* Terms agreement responsive fix */
+            .form-check {
+                align-items: flex-start;
+            }
+
+            .form-check label {
+                font-size: 0.85rem;
+                line-height: 1.4;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .auth-card {
+                padding: 1.5rem;
+                margin: 0 auto;
+            }
+
+            .auth-tab {
+                padding: 0.75rem 0.5rem;
+                font-size: 0.875rem;
+            }
+
+            .main-content {
+                padding: 1rem;
+                align-items: flex-start;
+                padding-top: 2rem;
+            }
+
+            .logo-image-wrapper {
+                height: 50px;
+            }
+
+            .logo-image {
+                height: 50px;
+            }
+
+            .auth-container {
+                max-width: 100%;
+            }
+
+            /* Mobile terms agreement fix */
+            .form-check {
+                gap: 0.5rem;
+            }
+
+            .form-check input[type="checkbox"] {
+                width: 18px;
+                height: 18px;
+                margin-top: 0.25rem;
+            }
+
+            .form-check label {
+                font-size: 0.8rem;
+                line-height: 1.3;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .auth-card {
+                padding: 1.25rem;
+            }
+
+            .auth-tab {
+                font-size: 0.8rem;
+                padding: 0.6rem 0.25rem;
+            }
+
+            .form-control {
+                padding: 0.75rem 0.875rem;
+            }
+
+            .input-with-icon input {
+                padding-left: 2.5rem;
+            }
+
+            .input-with-icon i {
+                left: 0.75rem;
+            }
+
+            /* Extra small screen terms fix */
+            .form-check label {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* ========== Dark Mode Support ========== */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --brand-green: #9CCC65;
+                --brand-green-dark: #7CB342;
+                --brand-blue: #64B5F6;
+                --brand-blue-dark: #2196F3;
+                --brand-navy: #1565C0;
+                --brand-navy-dark: #0D47A1;
+                --brand-red: #E91E63;
+                --brand-red-dark: #C2185B;
+                --text-dark: #E5E7EB;
+                --text-medium: #D1D5DB;
+                --text-light: #9CA3AF;
+                --text-white: #FFFFFF;
+                --bg-white: #111827;
+                --bg-light: #1F2937;
+                --bg-gray: #374151;
+                --border-light: #374151;
+                --border-medium: #4B5563;
+            }
+
+            .header {
+                background: var(--bg-light);
+                border-bottom-color: var(--brand-green);
+            }
+
+            .auth-card {
+                background: var(--bg-light);
+                border-color: var(--border-light);
+            }
+
+            .form-control {
+                background: var(--bg-white);
+                color: var(--text-dark);
+                border-color: var(--border-light);
+            }
+
+            .form-control:focus {
+                border-color: var(--brand-navy);
+                background: var(--bg-white);
+            }
+
+            .btn-google {
+                background: var(--bg-white);
+                color: var(--text-dark);
+                border-color: var(--border-light);
+            }
+
+            .btn-google:hover {
+                background: var(--bg-gray);
+                border-color: var(--border-medium);
+            }
+
+            .auth-tab {
+                background: var(--bg-gray);
+            }
+
+            .auth-tab.active {
+                background: var(--bg-light);
+            }
+
+            .footer {
+                background: var(--brand-navy-dark);
+            }
+
+            .form-check label a {
+                color: var(--brand-blue-light);
+            }
+
+            .form-check label a:hover {
+                color: var(--brand-red-light);
+            }
+
+            .auth-footer a {
+                color: var(--brand-blue-light);
+            }
+
+            .auth-footer a:hover {
+                color: var(--brand-red-light);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="../index.html" class="logo-container">
+                <div class="logo-image-wrapper">
+                    <img src="../logo/news.png" alt="Global Times BD - Independent Journalism" class="logo-image">
+                </div>
+            </a>
+
+            <nav class="nav" id="mainNav">
+                <a href="/index.html" class="nav-link active" data-i18n="Home">Home</a>
+
+                <div class="language-selector">
+                    <select id="languageSelector" onchange="setLanguage(this.value)">
+                        <option value="en">English (EN)</option>
+                        <option value="bn">বাংলা (BN)</option>
+                    </select>
+                </div>
+            </nav>
+            <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- Main Content - CENTERED -->
+    <main class="main-content">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <!-- Auth Header -->
+                    <div class="auth-header">
+                        <h2 data-i18n="welcome_back">Welcome Back</h2>
+                        <p data-i18n="auth_description">Sign in to your Global Times BD account to access premium
+                            features</p>
+                    </div>
+
+                    <!-- Auth Tabs -->
+                    <div class="auth-tabs">
+                        <div class="auth-tab active" data-tab="login" onclick="switchForm('login')" data-i18n="sign_in">
+                            Sign In</div>
+                        <div class="auth-tab" data-tab="register" onclick="switchForm('register')"
+                            data-i18n="create_account">Create Account</div>
+                    </div>
+
+                    <!-- Messages -->
+                    <div class="alert" id="messageAlert"></div>
+
+                    <!-- Login Form -->
+                    <form class="auth-form active" id="loginForm">
+                        <div class="form-group">
+                            <label for="loginEmail" class="form-label" data-i18n="email_address">Email Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email"
+                                    data-i18n-placeholder="enter_email" required>
+                            </div>
+                            <div class="form-error" id="loginEmailError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loginPassword" class="form-label" data-i18n="password">Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="loginPassword" class="form-control"
+                                    placeholder="Enter your password" data-i18n-placeholder="enter_password" required>
+                                <button type="button" class="password-toggle" id="loginPasswordToggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-error" id="loginPasswordError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input type="checkbox" id="rememberMe">
+                                <label for="rememberMe" data-i18n="remember_me">Remember me</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary" id="loginButton" data-i18n="sign_in">
+                                Sign In
+                            </button>
+                        </div>
+
+                        <div class="divider">
+                            <span data-i18n="or_continue">Or continue with</span>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="button" class="btn btn-google" id="googleLogin">
+                                <i class="fab fa-google"></i> <span data-i18n="google">Google</span>
+                            </button>
+                        </div>
+
+                        <div class="auth-footer">
+                            <p data-i18n="no_account">Don't have an account? <a href="#"
+                                    onclick="switchForm('register')" id="switchToRegister" data-i18n="sign_up">Sign
+                                    up</a></p>
+                        </div>
+                    </form>
+
+                    <!-- Register Form - FIXED Terms Text -->
+                    <form class="auth-form" id="registerForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="registerFirstName" class="form-label" data-i18n="first_name">First
+                                    Name</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="registerFirstName" class="form-control" placeholder="John"
+                                        data-i18n-placeholder="first_name_placeholder" required>
+                                </div>
+                                <div class="form-error" id="registerFirstNameError"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="registerLastName" class="form-label" data-i18n="last_name">Last Name</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="registerLastName" class="form-control" placeholder="Doe"
+                                        data-i18n-placeholder="last_name_placeholder" required>
+                                </div>
+                                <div class="form-error" id="registerLastNameError"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerEmail" class="form-label" data-i18n="email_address">Email
+                                Address</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="registerEmail" class="form-control"
+                                    placeholder="john.doe@example.com" data-i18n-placeholder="email_placeholder"
+                                    required>
+                            </div>
+                            <div class="form-error" id="registerEmailError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerPassword" class="form-label" data-i18n="password">Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="registerPassword" class="form-control"
+                                    placeholder="Create a strong password" data-i18n-placeholder="password_placeholder"
+                                    required>
+                                <button type="button" class="password-toggle" id="registerPasswordToggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-error" id="registerPasswordError"></div>
+                            <div class="form-info" data-i18n="password_requirements">
+                                Must be at least 8 characters with uppercase, lowercase, and numbers
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerConfirmPassword" class="form-label" data-i18n="confirm_password">Confirm
+                                Password</label>
+                            <div class="input-with-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="registerConfirmPassword" class="form-control"
+                                    placeholder="Confirm your password"
+                                    data-i18n-placeholder="confirm_password_placeholder" required>
+                                <button type="button" class="password-toggle" id="registerConfirmPasswordToggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-error" id="registerConfirmPasswordError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="form-check">
+                                <input type="checkbox" id="termsAgreement" required>
+                                <label for="termsAgreement">
+                                    <span class="terms-text" data-i18n="terms_agreement">I agree to the</span>
+                                    <a href="#" data-i18n="terms_of_service">Terms of Service</a>
+                                    <span class="terms-text">and</span>
+                                    <a href="#" data-i18n="privacy_policy">Privacy Policy</a>
+                                </label>
+                            </div>
+                            <div class="form-error" id="termsAgreementError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary" id="registerButton"
+                                data-i18n="create_account">
+                                Create Account
+                            </button>
+                        </div>
+
+                        <div class="auth-footer">
+                            <p data-i18n="have_account">Already have an account? <a href="#"
+                                    onclick="switchForm('login')" id="switchToLogin" data-i18n="sign_in">Sign in</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Global Times BD. <span data-i18n="all_rights_reserved">All rights reserved.</span></p>
+            <div class="footer-links">
+                <a href="#" data-i18n="privacy_policy">Privacy Policy</a>
+                <a href="#" data-i18n="terms_of_service">Terms of Service</a>
+                <a href="#" data-i18n="contact_us">Contact Us</a>
+                <a href="#" data-i18n="about">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'https://globaltimesbd.com';
+        const AUTH_ENDPOINTS = {
+            LOGIN: `${API_BASE_URL}/api/auth/login`,
+            REGISTER: `${API_BASE_URL}/api/auth/register`,
+            PROFILE: `${API_BASE_URL}/api/auth/profile`
+        };
+
+        // Translation Dictionary - FIXED terms_agreement translation
+        const translations = {
+            'en': {
+                'pageTitle': 'NewsPortal — Login',
+                'Home': 'Home',
+                'News': 'News',
+                'About': 'About',
+                'Contact': 'Contact',
+                'welcome_back': 'Welcome Back',
+                'auth_description': 'Sign in to your NewsPortal account to access premium features',
+                'sign_in': 'Sign In',
+                'create_account': 'Create Account',
+                'email_address': 'Email Address',
+                'enter_email': 'Enter your email',
+                'password': 'Password',
+                'enter_password': 'Enter your password',
+                'remember_me': 'Remember me',
+                'or_continue': 'Or continue with',
+                'google': 'Google',
+                'no_account': 'Don\'t have an account?',
+                'sign_up': 'Sign up',
+                'first_name': 'First Name',
+                'first_name_placeholder': 'John',
+                'last_name': 'Last Name',
+                'last_name_placeholder': 'Doe',
+                'email_placeholder': 'john.doe@example.com',
+                'password_placeholder': 'Create a strong password',
+                'confirm_password': 'Confirm Password',
+                'confirm_password_placeholder': 'Confirm your password',
+                'password_requirements': 'Must be at least 8 characters with uppercase, lowercase, and numbers',
+                'terms_agreement': 'I agree to the',
+                'terms_of_service': 'Terms of Service',
+                'privacy_policy': 'Privacy Policy',
+                'have_account': 'Already have an account?',
+                'all_rights_reserved': 'All rights reserved.',
+                'contact_us': 'Contact Us',
+                'email_required': 'Email is required',
+                'valid_email': 'Please enter a valid email address',
+                'password_required': 'Password is required',
+                'password_min_length': 'Password must be at least 6 characters',
+                'first_name_required': 'First name is required',
+                'last_name_required': 'Last name is required',
+                'password_complexity': 'Password must be at least 8 characters with uppercase, lowercase, and numbers',
+                'passwords_match': 'Passwords do not match',
+                'terms_required': 'You must agree to the terms and conditions',
+                'login_success': 'Login successful! Redirecting...',
+                'registration_success': 'Registration successful! You can now login.',
+                'login_failed': 'Login failed. Please check your credentials.',
+                'registration_failed': 'Registration failed. Please try again.',
+                'already_logged_in': 'You are already logged in. Redirecting...',
+                'google_login_soon': 'Google login will be available soon!',
+                'confirm_password_required': 'Please confirm your password'
+            },
+            'bn': {
+                'pageTitle': 'নিউজপোর্টাল — লগইন',
+                'Home': 'হোম',
+                'News': 'খবর',
+                'About': 'সম্পর্কে',
+                'Contact': 'যোগাযোগ',
+                'welcome_back': 'স্বাগতম',
+                'auth_description': 'প্রিমিয়াম ফিচারগুলি অ্যাক্সেস করতে আপনার NewsPortal অ্যাকাউন্টে সাইন ইন করুন',
+                'sign_in': 'সাইন ইন',
+                'create_account': 'অ্যাকাউন্ট তৈরি করুন',
+                'email_address': 'ইমেইল ঠিকানা',
+                'enter_email': 'আপনার ইমেইল লিখুন',
+                'password': 'পাসওয়ার্ড',
+                'enter_password': 'আপনার পাসওয়ার্ড লিখুন',
+                'remember_me': 'আমাকে মনে রাখুন',
+                'or_continue': 'অথবা এর সাথে চালিয়ে যান',
+                'google': 'গুগল',
+                'no_account': 'অ্যাকাউন্ট নেই?',
+                'sign_up': 'সাইন আপ করুন',
+                'first_name': 'নামের প্রথম অংশ',
+                'first_name_placeholder': 'জন',
+                'last_name': 'নামের শেষাংশ',
+                'last_name_placeholder': 'ডো',
+                'email_placeholder': 'john.doe@example.com',
+                'password_placeholder': 'একটি শক্তিশালী পাসওয়ার্ড তৈরি করুন',
+                'confirm_password': 'পাসওয়ার্ড নিশ্চিত করুন',
+                'confirm_password_placeholder': 'আপনার পাসওয়ার্ড নিশ্চিত করুন',
+                'password_requirements': 'কমপক্ষে ৮ অক্ষর, বড় হাতের, ছোট হাতের এবং সংখ্যা থাকতে হবে',
+                'terms_agreement': 'আমি সম্মত হচ্ছি',
+                'terms_of_service': 'সেবার শর্তাবলী',
+                'privacy_policy': 'গোপনীয়তা নীতি',
+                'have_account': 'ইতিমধ্যে একটি অ্যাকাউন্ট আছে?',
+                'all_rights_reserved': 'সকল অধিকার সংরক্ষিত।',
+                'contact_us': 'যোগাযোগ করুন',
+                'email_required': 'ইমেইল প্রয়োজন',
+                'valid_email': 'দয়া করে একটি বৈধ ইমেইল ঠিকানা লিখুন',
+                'password_required': 'পাসওয়ার্ড প্রয়োজন',
+                'password_min_length': 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষর হতে হবে',
+                'first_name_required': 'নামের প্রথম অংশ প্রয়োজন',
+                'last_name_required': 'নামের শেষাংশ প্রয়োজন',
+                'password_complexity': 'পাসওয়ার্ড কমপক্ষে ৮ অক্ষর, বড় হাতের, ছোট হাতের এবং সংখ্যা থাকতে হবে',
+                'passwords_match': 'পাসওয়ার্ডগুলি মেলে না',
+                'terms_required': 'আপনাকে নিয়ম ও শর্তাবলীতে সম্মত হতে হবে',
+                'login_success': 'লগইন সফল! রিডাইরেক্ট হচ্ছে...',
+                'registration_success': 'রেজিস্ট্রেশন সফল! আপনি এখন লগইন করতে পারেন।',
+                'login_failed': 'লগইন ব্যর্থ। দয়া করে আপনার প্রমাণপত্রগুলি পরীক্ষা করুন।',
+                'registration_failed': 'রেজিস্ট্রেশন ব্যর্থ। দয়া করে আবার চেষ্টা করুন।',
+                'already_logged_in': 'আপনি ইতিমধ্যে লগইন করেছেন। রিডাইরেক্ট হচ্ছে...',
+                'google_login_soon': 'গুগল লগইন শীঘ্রই উপলব্ধ হবে!',
+                'confirm_password_required': 'দয়া করে আপনার পাসওয়ার্ড নিশ্চিত করুন'
+            }
+        };
+
+        // State Management
+        let currentForm = 'login';
+        let currentLang = localStorage.getItem('selectedLang') || 'en';
+
+        // DOM Elements
+        const forms = {
+            login: document.getElementById('loginForm'),
+            register: document.getElementById('registerForm')
+        };
+
+        const tabs = document.querySelectorAll('.auth-tab');
+        const messageAlert = document.getElementById('messageAlert');
+        const languageSelector = document.getElementById('languageSelector');
+
+        // FIXED: Translation Functions - made them globally accessible
+        window.translate = function (key) {
+            return translations[currentLang] && translations[currentLang][key] || key;
+        }
+
+        window.setLanguage = function (lang) {
+            if (translations[lang]) {
+                currentLang = lang;
+                localStorage.setItem('selectedLang', lang);
+                document.documentElement.lang = lang;
+
+                if (languageSelector) {
+                    languageSelector.value = lang;
+                }
+
+                translatePage();
+            }
+        }
+
+        function translatePage() {
+            // Translate all elements with data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                const translation = window.translate(key);
+                element.textContent = translation;
+            });
+
+            // Translate all elements with data-i18n-placeholder
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                element.placeholder = window.translate(key);
+            });
+
+            // Translate page title
+            const titleElement = document.querySelector('title');
+            if (titleElement) {
+                const key = titleElement.getAttribute('data-i18n-title');
+                if (key) {
+                    titleElement.textContent = window.translate(key);
+                }
+            }
+        }
+
+        // Utility Functions
+        function showAlert(message, type = 'error') {
+            messageAlert.textContent = message;
+            messageAlert.className = `alert alert-${type} show`;
+
+            // Auto-hide success messages after 5 seconds
+            if (type === 'success') {
+                setTimeout(() => {
+                    hideAlert();
+                }, 5000);
+            }
+        }
+
+        function hideAlert() {
+            messageAlert.classList.remove('show');
+        }
+
+        function showError(inputId, message) {
+            const errorElement = document.getElementById(`${inputId}Error`);
+            const inputElement = document.getElementById(inputId);
+
+            if (errorElement) {
+                errorElement.textContent = window.translate(message);
+                errorElement.classList.add('show');
+            }
+
+            if (inputElement) {
+                inputElement.classList.add('error');
+                inputElement.classList.remove('success');
+            }
+        }
+
+        function clearError(inputId) {
+            const errorElement = document.getElementById(`${inputId}Error`);
+            const inputElement = document.getElementById(inputId);
+
+            if (errorElement) {
+                errorElement.textContent = '';
+                errorElement.classList.remove('show');
+            }
+
+            if (inputElement) {
+                inputElement.classList.remove('error');
+                inputElement.classList.remove('success');
+            }
+        }
+
+        function setLoading(buttonId, isLoading) {
+            const button = document.getElementById(buttonId);
+            if (!button) return;
+
+            if (isLoading) {
+                button.classList.add('btn-loading');
+                button.disabled = true;
+            } else {
+                button.classList.remove('btn-loading');
+                button.disabled = false;
+            }
+        }
+
+        // FIXED: Made switchForm globally accessible
+        window.switchForm = function (formName) {
+            console.log('Switching to form:', formName); // Debug log
+
+            // Hide all forms
+            Object.values(forms).forEach(form => {
+                if (form) {
+                    form.classList.remove('active');
+                }
+            });
+
+            // Show selected form
+            if (forms[formName]) {
+                forms[formName].classList.add('active');
+            }
+
+            // Update tabs
+            tabs.forEach(tab => {
+                if (tab.dataset.tab === formName) {
+                    tab.classList.add('active');
+                } else {
+                    tab.classList.remove('active');
+                }
+            });
+
+            // Clear all errors
+            clearAllErrors();
+            hideAlert();
+
+            currentForm = formName;
+        }
+
+        function clearAllErrors() {
+            const errorElements = document.querySelectorAll('.form-error');
+            errorElements.forEach(element => {
+                element.textContent = '';
+                element.classList.remove('show');
+            });
+
+            const inputElements = document.querySelectorAll('.form-control');
+            inputElements.forEach(element => {
+                element.classList.remove('error', 'success');
+            });
+        }
+
+        // Password toggle functionality
+        function initializePasswordToggles() {
+            document.querySelectorAll('.password-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function () {
+                    const inputId = this.closest('.input-with-icon').querySelector('input').id;
+                    const input = document.getElementById(inputId);
+                    const icon = this.querySelector('i');
+
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                    } else {
+                        input.type = 'password';
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                    }
+                });
+            });
+        }
+
+        // Form Validation
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function validatePassword(password) {
+            // At least 8 characters, contains uppercase, lowercase, and number
+            const re = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+            return re.test(password);
+        }
+
+        // API Functions
+        async function loginUser(email, password) {
+            try {
+                setLoading('loginButton', true);
+
+                const response = await fetch(AUTH_ENDPOINTS.LOGIN, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        Email: email,
+                        Password: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message || window.translate('login_failed'));
+                }
+
+                // Store token and user data
+                if (data.token) {
+                    localStorage.setItem('auth_token', data.token);
+                    localStorage.setItem('user_data', JSON.stringify(data.user));
+
+                    showAlert(window.translate('login_success'), 'success');
+
+                    // Redirect to home page after 1.5 seconds
+                    setTimeout(() => {
+                        window.location.href = '../index.html';
+                    }, 1500);
+                } else {
+                    throw new Error('No token received');
+                }
+
+            } catch (error) {
+                console.error('Login error:', error);
+                showAlert(error.message || window.translate('login_failed'));
+                setLoading('loginButton', false);
+            }
+        }
+
+        async function registerUser(firstName, lastName, email, password) {
+            try {
+                setLoading('registerButton', true);
+
+                const response = await fetch(AUTH_ENDPOINTS.REGISTER, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        FirstName: firstName,
+                        LastName: lastName,
+                        Email: email,
+                        Password: password,
+                        ConfirmPassword: password
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    if (data.errors) {
+                        // Handle validation errors from server
+                        const errorMessages = Object.values(data.errors).flat();
+                        throw new Error(errorMessages.join(', '));
+                    }
+                    throw new Error(data.message || window.translate('registration_failed'));
+                }
+
+                showAlert(window.translate('registration_success'), 'success');
+
+                // Switch to login form after successful registration
+                setTimeout(() => {
+                    window.switchForm('login');
+                    // Pre-fill email
+                    document.getElementById('loginEmail').value = email;
+                }, 2000);
+
+            } catch (error) {
+                console.error('Registration error:', error);
+                showAlert(error.message || window.translate('registration_failed'));
+            } finally {
+                setLoading('registerButton', false);
+            }
+        }
+
+        function handleGoogleLogin() {
+            showAlert(window.translate('google_login_soon'), 'info');
+            // Implement Google OAuth here
+        }
+
+        // Form Handlers
+        function handleLogin(e) {
+            e.preventDefault();
+
+            // Clear previous errors
+            clearError('loginEmail');
+            clearError('loginPassword');
+            hideAlert();
+
+            // Get form values
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            // Validate
+            let isValid = true;
+
+            if (!email) {
+                showError('loginEmail', 'email_required');
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                showError('loginEmail', 'valid_email');
+                isValid = false;
+            }
+
+            if (!password) {
+                showError('loginPassword', 'password_required');
+                isValid = false;
+            } else if (password.length < 6) {
+                showError('loginPassword', 'password_min_length');
+                isValid = false;
+            }
+
+            if (isValid) {
+                loginUser(email, password);
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+
+            // Clear previous errors
+            clearError('registerFirstName');
+            clearError('registerLastName');
+            clearError('registerEmail');
+            clearError('registerPassword');
+            clearError('registerConfirmPassword');
+            clearError('termsAgreement');
+            hideAlert();
+
+            // Get form values
+            const firstName = document.getElementById('registerFirstName').value.trim();
+            const lastName = document.getElementById('registerLastName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            const termsAgreed = document.getElementById('termsAgreement').checked;
+
+            // Validate
+            let isValid = true;
+
+            if (!firstName) {
+                showError('registerFirstName', 'first_name_required');
+                isValid = false;
+            }
+
+            if (!lastName) {
+                showError('registerLastName', 'last_name_required');
+                isValid = false;
+            }
+
+            if (!email) {
+                showError('registerEmail', 'email_required');
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                showError('registerEmail', 'valid_email');
+                isValid = false;
+            }
+
+            if (!password) {
+                showError('registerPassword', 'password_required');
+                isValid = false;
+            } else if (!validatePassword(password)) {
+                showError('registerPassword', 'password_complexity');
+                isValid = false;
+            }
+
+            if (!confirmPassword) {
+                showError('registerConfirmPassword', 'confirm_password_required');
+                isValid = false;
+            } else if (password !== confirmPassword) {
+                showError('registerConfirmPassword', 'passwords_match');
+                isValid = false;
+            }
+
+            if (!termsAgreed) {
+                showError('termsAgreement', 'terms_required');
+                isValid = false;
+            }
+
+            if (isValid) {
+                registerUser(firstName, lastName, email, password);
+            }
+        }
+
+        // Mobile navigation toggle
+        function initializeMobileNav() {
+            const mobileToggle = document.getElementById('mobileToggle');
+            const mainNav = document.getElementById('mainNav');
+
+            if (mobileToggle && mainNav) {
+                mobileToggle.addEventListener('click', () => {
+                    mainNav.classList.toggle('active');
+                    mobileToggle.innerHTML = mainNav.classList.contains('active')
+                        ? '<i class="fas fa-times"></i>'
+                        : '<i class="fas fa-bars"></i>';
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!mainNav.contains(e.target) && !mobileToggle.contains(e.target)) {
+                        mainNav.classList.remove('active');
+                        mobileToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                });
+            }
+        }
+
+        // Event Listeners
+        function initializeEventListeners() {
+            // Mobile navigation
+            initializeMobileNav();
+
+            // Tab switching - FIXED: Direct onclick handlers added in HTML
+            // Event listeners are still kept for JavaScript-based interactions
+
+            // Form switching links - FIXED: Direct onclick handlers added in HTML
+            document.getElementById('switchToRegister')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.switchForm('register');
+            });
+
+            document.getElementById('switchToLogin')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.switchForm('login');
+            });
+
+            // Form submissions
+            document.getElementById('loginForm')?.addEventListener('submit', handleLogin);
+            document.getElementById('registerForm')?.addEventListener('submit', handleRegister);
+
+            // Google login
+            document.getElementById('googleLogin')?.addEventListener('click', handleGoogleLogin);
+
+            // Language selector
+            if (languageSelector) {
+                languageSelector.addEventListener('change', function () {
+                    window.setLanguage(this.value);
+                });
+            }
+
+            // Real-time validation
+            document.getElementById('loginEmail')?.addEventListener('input', () => {
+                clearError('loginEmail');
+            });
+
+            document.getElementById('loginPassword')?.addEventListener('input', () => {
+                clearError('loginPassword');
+            });
+
+            // Check if user is already logged in
+            checkAuthStatus();
+        }
+
+        function checkAuthStatus() {
+            const token = localStorage.getItem('auth_token');
+            if (token) {
+                // Optional: Verify token is still valid
+                showAlert(window.translate('already_logged_in'), 'info');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM loaded'); // Debug log
+
+            // Set initial language
+            const savedLang = localStorage.getItem('selectedLang');
+            if (savedLang && translations[savedLang]) {
+                currentLang = savedLang;
+                if (languageSelector) {
+                    languageSelector.value = savedLang;
+                }
+            }
+            document.documentElement.lang = currentLang;
+            translatePage();
+
+            initializePasswordToggles();
+            initializeEventListeners();
+
+            // Check for URL parameters (for redirects after registration, etc.)
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('registered') === 'true') {
+                window.switchForm('login');
+                showAlert(window.translate('registration_success'), 'success');
+            }
+
+            // Center the form on load
+            window.addEventListener('load', () => {
+                const mainContent = document.querySelector('.main-content');
+                if (mainContent) {
+                    mainContent.style.display = 'flex';
+                    mainContent.style.alignItems = 'center';
+                    mainContent.style.justifyContent = 'center';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

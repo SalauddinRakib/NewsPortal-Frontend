@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - AHMEDNEWS Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="./logo/news.png" type="image/png" />
+    <style>
+        /* Modern Professional Dashboard Styles */
+        :root {
+            --primary-blue: #1D75F0;
+            --primary-dark: #0A5ECD;
+            --accent-red: #F52D56;
+            --accent-green: #8BC540;
+            --light-blue: #6FB9F0;
+            --text-dark: #1A1A1A;
+            --text-gray: #5A5A5A;
+            --text-light: #8A8A8A;
+            --bg-white: #FFFFFF;
+            --bg-light: #F8FAFC;
+            --bg-gray: #F1F5F9;
+            --border-light: #E2E8F0;
+            --border-medium: #CBD5E1;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            font-weight: 400;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--bg-white);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            height: 70px;
+        }
+
+        /* Logo Container */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-img {
+            width: 207px;
+            height: 90px;
+            object-fit: contain;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .admin-badge {
+            background: linear-gradient(135deg, var(--accent-red), #FF6B8B);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-left: 10px;
+        }
+
+        /* Navigation */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2px;
+            background: var(--bg-light);
+            border-radius: var(--radius-md);
+            padding: 4px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            font-size: 14px;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            background: var(--bg-gray);
+            color: var(--text-dark);
+        }
+
+        .nav-links a.active {
+            background: var(--primary-blue);
+            color: white;
+            font-weight: 600;
+        }
+
+        .nav-links a i {
+            font-size: 16px;
+        }
+
+        /* User Menu */
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-red));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-role {
+            color: var(--text-light);
+            font-size: 12px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            color: white;
+            box-shadow: 0 2px 8px rgba(29, 117, 240, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(29, 117, 240, 0.3);
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+        }
+
+        .btn-secondary {
+            background: var(--bg-gray);
+            color: var(--text-dark);
+            border: 1px solid var(--border-medium);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-light);
+            border-color: var(--border-medium);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--accent-red), #FF6B8B);
+            color: white;
+            box-shadow: 0 2px 8px rgba(245, 45, 86, 0.2);
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(245, 45, 86, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--accent-green), #A5D364);
+            color: white;
+            box-shadow: 0 2px 8px rgba(139, 197, 64, 0.2);
+        }
+
+        .btn-success:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(139, 197, 64, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+
+        .btn-lg {
+            padding: 14px 28px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        main {
+            padding: 32px 0;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Section Header */
+        .section-header {
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .section-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            color: var(--text-gray);
+            font-size: 16px;
+            max-width: 600px;
+        }
+
+        /* Admin Controls */
+        .admin-controls {
+            margin-bottom: 32px;
+            padding: 24px;
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            display: none;
+        }
+
+        .admin-controls.show {
+            display: block;
+        }
+
+        /* Categories Grid */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .category-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .category-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-left-color: var(--accent-red);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .category-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--bg-gray), white);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-blue);
+            font-size: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .category-actions {
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .category-card:hover .category-actions {
+            opacity: 1;
+        }
+
+        .category-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .category-count {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(111, 185, 240, 0.1);
+            color: var(--primary-blue);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .category-description {
+            color: var(--text-gray);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 24px;
+            min-height: 60px;
+        }
+
+        .category-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: var(--bg-white);
+            padding: 32px;
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 480px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-light);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.2s ease;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+        }
+
+        .close-btn:hover {
+            color: var(--accent-red);
+            background: var(--bg-gray);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-medium);
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            transition: all 0.2s ease;
+            background: var(--bg-white);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(29, 117, 240, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-light);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: flex-end;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* Loading States */
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-gray);
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            margin-left: 12px;
+            border: 3px solid var(--border-light);
+            border-top-color: var(--primary-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Error States */
+        .error {
+            text-align: center;
+            padding: 32px;
+            background: rgba(245, 45, 86, 0.1);
+            border: 1px solid rgba(245, 45, 86, 0.2);
+            border-radius: var(--radius-lg);
+            color: var(--accent-red);
+            font-weight: 500;
+            margin-bottom: 32px;
+        }
+
+        /* Empty States */
+        .empty-state {
+            text-align: center;
+            padding: 48px;
+            color: var(--text-gray);
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            grid-column: 1 / -1;
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            padding: 16px 20px;
+            border-radius: var(--radius-md);
+            color: white;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideInRight 0.3s ease, fadeOut 0.3s ease 4.7s;
+            max-width: 400px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, var(--accent-green), #A5D364);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, var(--accent-red), #FF6B8B);
+        }
+
+        .notification.info {
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .navbar {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 16px 0;
+                gap: 16px;
+            }
+
+            .logo-container {
+                order: 1;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                margin-top: 12px;
+            }
+
+            .user-menu {
+                order: 2;
+            }
+
+            .logo-img {
+                width: 180px;
+                height: 78px;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                overflow-x: auto;
+                padding: 4px 8px;
+                justify-content: flex-start;
+            }
+
+            .nav-links a {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-actions {
+                opacity: 1;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+
+            .logo-img {
+                width: 150px;
+                height: 65px;
+            }
+
+            .modal-content {
+                padding: 24px;
+                margin: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .user-profile {
+                display: none;
+            }
+
+            .section-header h1 {
+                font-size: 24px;
+            }
+
+            .category-card {
+                padding: 20px;
+            }
+
+            .category-footer {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+
+            .category-footer .btn {
+                width: 100%;
+            }
+
+            .logo-img {
+                width: 120px;
+                height: 52px;
+            }
+
+            .notification {
+                top: 16px;
+                right: 16px;
+                left: 16px;
+                max-width: none;
+            }
+        }
+
+        /* Disabled States */
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Professional Header with Logo -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo-container">
+                    <a href="../index.html" class="logo-link">
+                        <img src="../logo/news.png" alt="AHMEDNEWS" class="logo-img">
+                    </a>
+                    <div class="admin-badge">ADMIN</div>
+                </div>
+
+                <ul class="nav-links">
+                    <li><a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                    <li><a href="manage-news.html"><i class="fas fa-newspaper"></i> Manage News</a></li>
+                    <li><a href="categories.html" class="active"><i class="fas fa-folder"></i> Categories</a></li>
+                    <li><a href="role.html"><i class="fas fa-user-shield"></i> Roles</a></li>
+                    <li><a href="../index.html"><i class="fas fa-external-link-alt"></i> View Site</a></li>
+                </ul>
+
+                <div class="user-menu">
+                    <div class="user-profile">
+                        <div class="avatar" id="adminAvatar">A</div>
+                        <div class="user-info">
+                            <span class="user-name" id="adminName">Admin User</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                    <button onclick="logout()" class="btn btn-danger btn-sm">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Section Header -->
+            <div class="section-header">
+                <h1>News Categories</h1>
+                <p>Manage news categories and organize content efficiently</p>
+            </div>
+
+            <!-- Admin Controls -->
+            <div class="admin-controls" id="adminControls">
+                <button class="btn btn-primary" onclick="openAddCategoryModal()">
+                    <i class="fas fa-plus"></i> Add New Category
+                </button>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading" class="loading">Loading categories...</div>
+
+            <!-- Categories Grid -->
+            <div class="categories-grid" id="categoriesGrid"></div>
+
+            <!-- Error State (initially hidden) -->
+            <div id="errorState" class="error" style="display: none;"></div>
+        </div>
+    </main>
+
+    <!-- Add/Edit Category Modal -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Add New Category</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="categoryForm">
+                <input type="hidden" id="categoryId">
+                <div class="form-group">
+                    <label class="form-label" for="categoryName">Category Name</label>
+                    <input type="text" id="categoryName" class="form-input" required placeholder="Enter category name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="categoryDescription">Description</label>
+                    <textarea id="categoryDescription" class="form-input" rows="3"
+                        placeholder="Enter category description"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="modalSubmitBtn">Add Category</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Delete Category</h3>
+                <button class="close-btn" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <p>Are you sure you want to delete the category "<span id="deleteCategoryName"></span>"?</p>
+            <p
+                style="color: var(--accent-red); font-size: 13px; margin-top: 12px; padding: 8px; background: rgba(245, 45, 86, 0.1); border-radius: var(--radius-sm);">
+                <i class="fas fa-exclamation-triangle"></i> Warning: This action cannot be undone.
+            </p>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+                <button type="button" class="btn btn-danger" onclick="confirmDelete()">Delete Category</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_BASE_URL = 'https://globaltimesbd.com';
+
+        // Category icons mapping
+        const categoryIcons = {
+            'technology': '💻',
+            'tech': '💻',
+            'sports': '⚽',
+            'sport': '⚽',
+            'politics': '🏛️',
+            'political': '🏛️',
+            'entertainment': '🎬',
+            'movies': '🎬',
+            'business': '💼',
+            'finance': '💰',
+            'money': '💰',
+            'health': '🏥',
+            'medical': '🏥',
+            'science': '🔬',
+            'education': '📚',
+            'school': '📚',
+            'world': '🌍',
+            'global': '🌍',
+            'local': '📍',
+            'weather': '⛅',
+            'food': '🍕',
+            'travel': '✈️',
+            'lifestyle': '👗',
+            'fashion': '👗',
+            'default': '📰'
+        };
+
+        let currentEditingId = null;
+        let currentDeletingId = null;
+
+        // Get icon for category
+        function getCategoryIcon(categoryName) {
+            if (!categoryName) return categoryIcons.default;
+
+            const lowerName = categoryName.toLowerCase();
+            for (const key in categoryIcons) {
+                if (lowerName.includes(key)) {
+                    return categoryIcons[key];
+                }
+            }
+            return categoryIcons.default;
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+                <div>${message}</div>
+            `;
+
+            document.body.appendChild(notification);
+
+            // Auto remove
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.animation = 'fadeOut 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 5000);
+        }
+
+        // Authentication check
+        function checkAuthStatus() {
+            try {
+                const token = localStorage.getItem('token');
+                const userData = localStorage.getItem('user');
+
+                if (token && userData) {
+                    const user = JSON.parse(userData);
+
+                    // Update user info
+                    document.getElementById('adminName').textContent = user.firstName || user.userName || 'Admin';
+                    document.getElementById('adminAvatar').textContent = (user.firstName || 'A').charAt(0).toUpperCase();
+
+                    // Check if user is admin
+                    const isAdmin = user.roles && user.roles.includes('Admin');
+                    if (isAdmin) {
+                        document.getElementById('adminControls').classList.add('show');
+                    }
+
+                    return true;
+                }
+            } catch (error) {
+                console.error('Auth check error:', error);
+            }
+            return false;
+        }
+
+        // Get auth headers
+        function getAuthHeaders() {
+            const token = localStorage.getItem('token');
+            return {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/json'
+            };
+        }
+
+        // API fetch with error handling
+        async function apiFetch(url, options = {}) {
+            const defaultOptions = {
+                headers: getAuthHeaders(),
+                mode: 'cors'
+            };
+
+            const config = { ...defaultOptions, ...options };
+
+            try {
+                const response = await fetch(url, config);
+
+                if (response.status === 401) {
+                    showNotification('Session expired. Please login again.', 'error');
+                    logout();
+                    throw new Error('Authentication required');
+                }
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    console.error('API Error Response:', errorText);
+                    throw new Error(`Request failed with status ${response.status}`);
+                }
+
+                const contentType = response.headers.get('content-type');
+                if (contentType && contentType.includes('application/json')) {
+                    return await response.json();
+                }
+
+                return {};
+            } catch (error) {
+                console.error('API Request Failed:', error);
+                throw error;
+            }
+        }
+
+        // Load categories
+        async function loadCategories() {
+            try {
+                showLoading();
+
+                // Sudhu categories fetch korun
+                const categories = await apiFetch(`${API_BASE_URL}/api/categories`);
+
+                // displayCategories e akhon ar allNews pathanor dorkar nai
+                displayCategories(categories);
+
+                hideLoading();
+            } catch (error) {
+                console.error('Error loading categories:', error);
+                showError('Failed to load categories: ' + error.message);
+                hideLoading();
+            }
+        }
+
+        // Display categories
+        // allNews parameter bad din
+        function displayCategories(categories) {
+            const grid = document.getElementById('categoriesGrid');
+            const isAdmin = checkIfAdmin();
+
+            if (!categories || categories.length === 0) {
+                // ... Empty state code (Same thakbe) ...
+                return;
+            }
+
+            grid.innerHTML = categories.map(category => {
+                // Ekhane count er filter logic ta remove kore din
+                // const count = allNews.filter(...).length; -> ETA BAD DIN
+
+                // Icon mapping er code same thakbe
+                const icon = categoryIcons[category.name.toLowerCase()] || categoryIcons['default'];
+                const categoryName = category.name;
+                const categoryId = category.id;
+
+                return `
+            <div class="category-card">
+                <div class="category-header">
+                    <div class="category-icon">${icon}</div>
+                    ${isAdmin ? `
+                        <div class="category-actions">
+                            <button class="btn btn-secondary btn-sm" onclick="editCategory(${categoryId}, '${escapeString(categoryName)}', '${escapeString(category.description || '')}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="confirmDelete(${categoryId})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+                <h3 class="category-name">${categoryName}</h3>
+                
+                <div class="category-description">${category.description || 'Stay updated with the latest news in this category.'}</div>
+                
+                <div class="category-footer">
+                   <button class="btn btn-primary btn-sm" onclick="viewCategoryNews('${categoryName}')">
+                        <i class="fas fa-eye"></i> View News
+                   </button>
+                </div>
+            </div>
+        `;
+            }).join('');
+        }
+
+        // Helper function to escape strings
+        function escapeString(str) {
+            return str ? str.replace(/'/g, "\\'").replace(/"/g, '\\"') : '';
+        }
+
+        // Check if user is admin
+        function checkIfAdmin() {
+            try {
+                const userData = localStorage.getItem('user');
+                if (userData) {
+                    const user = JSON.parse(userData);
+                    return user.roles && user.roles.includes('Admin');
+                }
+            } catch (error) {
+                console.error('Error checking admin status:', error);
+            }
+            return false;
+        }
+
+        // Modal Functions
+        function openAddCategoryModal() {
+            document.getElementById('modalTitle').textContent = 'Add New Category';
+            document.getElementById('modalSubmitBtn').textContent = 'Add Category';
+            document.getElementById('categoryForm').reset();
+            document.getElementById('categoryId').value = '';
+            currentEditingId = null;
+            document.getElementById('categoryModal').style.display = 'flex';
+        }
+
+        function editCategory(id, name, description) {
+            document.getElementById('modalTitle').textContent = 'Edit Category';
+            document.getElementById('modalSubmitBtn').textContent = 'Update Category';
+            document.getElementById('categoryId').value = id;
+            document.getElementById('categoryName').value = name;
+            document.getElementById('categoryDescription').value = description;
+            currentEditingId = id;
+            document.getElementById('categoryModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('categoryModal').style.display = 'none';
+        }
+
+        function openDeleteModal(id, name) {
+            document.getElementById('deleteCategoryName').textContent = name;
+            currentDeletingId = id;
+            document.getElementById('deleteModal').style.display = 'flex';
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+            currentDeletingId = null;
+        }
+
+        // Form Submission
+        document.getElementById('categoryForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('modalSubmitBtn');
+            const originalText = submitBtn.innerHTML;
+
+            try {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+                const categoryData = {
+                    name: document.getElementById('categoryName').value.trim(),
+                    description: document.getElementById('categoryDescription').value.trim()
+                };
+
+                if (!categoryData.name) {
+                    throw new Error('Category name is required');
+                }
+
+                if (currentEditingId) {
+                    await apiFetch(`${API_BASE_URL}/api/categories/${currentEditingId}`, {
+                        method: 'PUT',
+                        body: JSON.stringify(categoryData)
+                    });
+                    showNotification('Category updated successfully!', 'success');
+                } else {
+                    await apiFetch(`${API_BASE_URL}/api/categories`, {
+                        method: 'POST',
+                        body: JSON.stringify(categoryData)
+                    });
+                    showNotification('Category added successfully!', 'success');
+                }
+
+                closeModal();
+                loadCategories();
+            } catch (error) {
+                showNotification('Error saving category: ' + error.message, 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        });
+
+        // Delete category
+        async function confirmDelete() {
+            if (!currentDeletingId) return;
+
+            const deleteBtn = document.querySelector('#deleteModal .btn-danger');
+            const originalText = deleteBtn.innerHTML;
+
+            try {
+                deleteBtn.disabled = true;
+                deleteBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Deleting...';
+
+                await apiFetch(`${API_BASE_URL}/api/categories/${currentDeletingId}`, {
+                    method: 'DELETE'
+                });
+
+                closeDeleteModal();
+                loadCategories();
+                showNotification('Category deleted successfully!', 'success');
+            } catch (error) {
+                showNotification('Error deleting category: ' + error.message, 'error');
+            } finally {
+                deleteBtn.disabled = false;
+                deleteBtn.innerHTML = originalText;
+            }
+        }
+
+        function viewCategoryNews(categoryName) {
+            window.location.href = `../index.html?category=${encodeURIComponent(categoryName)}`;
+        }
+
+        // Utility Functions
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('categoriesGrid').innerHTML = '';
+            document.getElementById('errorState').style.display = 'none';
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorState');
+            errorDiv.innerHTML = `
+                <h3>Error Loading Categories</h3>
+                <p>${message}</p>
+                <button onclick="loadCategories()" class="btn btn-primary" style="margin-top: 16px;">
+                    <i class="fas fa-redo"></i> Try Again
+                </button>
+            `;
+            errorDiv.style.display = 'block';
+            document.getElementById('categoriesGrid').innerHTML = '';
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '../auth/login.html';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function (event) {
+            const modal = document.getElementById('categoryModal');
+            const deleteModal = document.getElementById('deleteModal');
+
+            if (event.target === modal) closeModal();
+            if (event.target === deleteModal) closeDeleteModal();
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function () {
+            if (!checkAuthStatus()) {
+                showNotification('Please login to access categories', 'error');
+                setTimeout(() => {
+                    window.location.href = '../auth/login.html';
+                }, 2000);
+                return;
+            }
+
+            loadCategories();
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,3443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- BASE TAG: Forces all relative URLs (logo, links, icons) to resolve from site root.
+         This fixes broken images when navigating via /news/ID/slug URLs from Facebook. -->
+    <base href="/">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- DYNAMIC META TAGS FOR SOCIAL SHARING -->
+    <!-- These tags are the official placeholders. They are dynamically updated by JavaScript for browsers and 
+         handled by .htaccess redirection to the Backend API for social media crawlers. -->
+    <title>GLOBAL TIMES BD - Independent Journalism</title>
+    <meta name="description"
+        content="Global Times BD - Independent journalism for a conscious society. Latest news from Bangladesh and around the world."
+        id="metaDescription">
+    <meta name="robots" content="index, follow">
+    <!-- Removed hardcoded canonical link to prevent Facebook scraper from redirecting to homepage -->
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article" id="metaOgType" />
+    <meta property="og:site_name" content="GLOBAL TIMES BD" id="metaOgSiteName" />
+    <!-- Removed hardcoded og:url to prevent homepage caching -->
+    <meta property="og:title" content="GLOBAL TIMES BD - Independent Journalism" id="metaOgTitle" />
+    <meta property="og:description" content="বাংলা ভাষায় দেশ ও বিশ্বের সর্বশেষ সংবাদ, বিশ্লেষণ এবং আপডেট।"
+        id="metaOgDescription" />
+    <meta property="og:image" content="https://globaltimesbd.com/logo/news.png" id="metaOgImage" />
+    <meta property="og:image:secure_url" content="https://globaltimesbd.com/logo/news.png" id="metaOgImageSecure" />
+    <meta property="og:image:type" content="image/png" id="metaOgImageType" />
+    <meta property="og:image:width" content="1200" id="metaOgImageWidth" />
+    <meta property="og:image:height" content="630" id="metaOgImageHeight" />
+    <meta property="og:image:alt" content="GLOBAL TIMES BD - Independent Journalism" id="metaOgImageAlt" />
+    <meta property="og:locale" content="bn_BD" id="metaOgLocale" />
+    <meta property="article:publisher" content="https://www.facebook.com/globaltimesbd" />
+    <meta property="article:section" content="News" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" id="metaTwitterCard">
+    <meta name="twitter:site" content="@globaltimesbd" id="metaTwitterSite">
+    <meta name="twitter:title" content="GLOBAL TIMES BD - Independent Journalism" id="metaTwitterTitle">
+    <meta name="twitter:description" content="Latest news from Bangladesh and around the world."
+        id="metaTwitterDescription">
+    <meta name="twitter:image" content="https://globaltimesbd.com/logo/news.png" id="metaTwitterImage">
+
+    <!-- Facebook SDK for Embedded Functionality -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous"
+        src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0"></script>
+
+    <!-- Keep all your existing CSS links -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Inter:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+    <link rel="icon" href="logo/news.png" type="image/png" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+
+    <style>
+        /* ========== CSS Variables - EXACTLY MATCHING INDEX PAGE ========== */
+        :root {
+            /* Primary Brand Colors (from your globe/ribbon logo) */
+            --brand-green: #8BC34A;
+            /* Grass Green - Globe Landmasses */
+            --brand-blue: #42A5F5;
+            /* Sky Blue - Globe Oceans */
+            --brand-navy: #0D47A1;
+            /* Dark Blue - Ribbon Shading */
+            --brand-red: #C2185B;
+            /* Dark Red - Ribbon Shading */
+
+            /* Derived Colors */
+            --brand-green-dark: #689F38;
+            /* Darker Green */
+            --brand-green-light: #9CCC65;
+            /* Lighter Green */
+            --brand-blue-dark: #1976D2;
+            /* Darker Blue */
+            --brand-blue-light: #64B5F6;
+            /* Lighter Blue */
+            --brand-navy-dark: #0a3066;
+            /* Darker Navy */
+            --brand-navy-light: #1565C0;
+            /* Lighter Navy */
+            --brand-red-dark: #AD1457;
+            /* Darker Red */
+            --brand-red-light: #D81B60;
+            /* Lighter Red */
+
+            /* Neutral Colors */
+            --text-dark: #1A1A1A;
+            /* Primary Text */
+            --text-medium: #4A4A4A;
+            /* Secondary Text */
+            --text-light: #6B7280;
+            /* Muted Text */
+            --text-white: #FFFFFF;
+            /* White Text */
+
+            /* Background Colors */
+            --bg-white: #FFFFFF;
+            /* White Background */
+            --bg-light: #F8F9FA;
+            /* Light Gray Background */
+            --bg-gray: #F1F2F6;
+            /* Gray Background */
+            --bg-dark: #0F172A;
+            /* Dark Background */
+
+            /* UI Colors */
+            --border-light: #E5E7EB;
+            /* Light Border */
+            --border-medium: #D1D5DB;
+            /* Medium Border */
+            --border-dark: #9CA3AF;
+            /* Dark Border */
+
+            /* Footer Colors - EXACTLY MATCHING INDEX PAGE */
+            --footer-bg: #0D47A1;
+            /* Footer Background - Navy Blue */
+            --footer-dark: #0a3066;
+            /* Dark Footer Sections */
+            --footer-light: #1565C0;
+            /* Light Footer Sections */
+            --footer-border: #1E88E5;
+            /* Footer Borders */
+            --footer-text: #FFFFFF;
+            /* Footer Text - White */
+            --footer-text-light: #BBDEFB;
+            /* Footer Light Text */
+
+            --primary-red: #C2185B;
+            /* Primary Red for consistency */
+            --primary-dark: #121212;
+            /* Primary Dark */
+            --secondary-dark: #1A1A1A;
+            /* Secondary Dark */
+            --primary-gray: #3A3A3A;
+            /* Primary Gray */
+            --light-gray: #F5F5F5;
+            /* Light Gray */
+            --medium-gray: #E5E5E5;
+            /* Medium Gray */
+            --white: #FFFFFF;
+            /* White */
+            --text-dark: #222222;
+            /* Text Dark */
+            --text-light: #666666;
+            /* Text Light */
+
+            /* Status Colors */
+            --success: #4CAF50;
+            /* Green (matches brand) */
+            --warning: #FF9800;
+            /* Amber */
+            --error: #F44336;
+            /* Red */
+            --info: #2196F3;
+            /* Blue */
+
+            /* Effects */
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+            /* Layout */
+            --radius-sm: 6px;
+            --radius: 8px;
+            --radius-lg: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --container-width: 1170px;
+        }
+
+        /* ========== Reset & Base ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 87.5%;
+            /* Match 14px base of index page */
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Bengali Language Class */
+        body.bengali-lang {
+            font-family: 'SolaimanLipi', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* ========== Typography ========== */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        /* Bengali Titles */
+        body.bengali-lang h1,
+        body.bengali-lang h2,
+        body.bengali-lang h3,
+        body.bengali-lang h4,
+        body.bengali-lang h5,
+        body.bengali-lang .section-title,
+        body.bengali-lang .news-title,
+        body.bengali-lang .sidebar-title {
+            font-family: 'SolaimanLipi', 'Merriweather', serif !important;
+            font-weight: 700 !important;
+        }
+
+        /* Bengali Body Text */
+        body.bengali-lang,
+        body.bengali-lang p,
+        body.bengali-lang span,
+        body.bengali-lang div,
+        body.bengali-lang li,
+        body.bengali-lang a,
+        body.bengali-lang button,
+        body.bengali-lang input,
+        body.bengali-lang textarea {
+            font-family: 'SolaimanLipi', 'Inter', sans-serif !important;
+            font-weight: 400 !important;
+            line-height: 1.8 !important;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: var(--brand-navy);
+        }
+
+        h2 {
+            font-size: 2.25rem;
+            color: var(--brand-navy);
+        }
+
+        h3 {
+            font-size: 1.75rem;
+            color: var(--brand-navy);
+        }
+
+        h4 {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+        }
+
+        p {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text-medium);
+        }
+
+        a {
+            color: var(--brand-navy);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--brand-red);
+        }
+
+        /* ========== Utility Classes ========== */
+        .text-primary {
+            color: var(--brand-navy) !important;
+        }
+
+        .text-secondary {
+            color: var(--brand-red) !important;
+        }
+
+        .text-green {
+            color: var(--brand-green) !important;
+        }
+
+        .text-blue {
+            color: var(--brand-blue) !important;
+        }
+
+        .text-light {
+            color: var(--text-light);
+        }
+
+        .text-white {
+            color: var(--text-white);
+        }
+
+        .bg-primary {
+            background: var(--brand-navy) !important;
+            color: white !important;
+        }
+
+        .bg-secondary {
+            background: var(--brand-red) !important;
+            color: white !important;
+        }
+
+        .bg-green {
+            background: var(--brand-green) !important;
+            color: white !important;
+        }
+
+        .bg-blue {
+            background: var(--brand-blue) !important;
+            color: white !important;
+        }
+
+        .bg-light {
+            background: var(--bg-light);
+        }
+
+        .bg-gray {
+            background: var(--bg-gray);
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .flex-col {
+            flex-direction: column;
+        }
+
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .gap-1 {
+            gap: 0.5rem;
+        }
+
+        .gap-2 {
+            gap: 1rem;
+        }
+
+        .gap-3 {
+            gap: 1.5rem;
+        }
+
+        .gap-4 {
+            gap: 2rem;
+        }
+
+        .mb-1 {
+            margin-bottom: 0.5rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-3 {
+            margin-bottom: 1.5rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 2rem;
+        }
+
+        .mb-6 {
+            margin-bottom: 3rem;
+        }
+
+        .mt-2 {
+            margin-top: 1rem;
+        }
+
+        .mt-4 {
+            margin-top: 2rem;
+        }
+
+        .mt-6 {
+            margin-top: 3rem;
+        }
+
+        .p-3 {
+            padding: 1.5rem;
+        }
+
+        .p-4 {
+            padding: 2rem;
+        }
+
+        .py-2 {
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        .py-4 {
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+        }
+
+        .px-3 {
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        .rounded {
+            border-radius: var(--radius);
+        }
+
+        .rounded-sm {
+            border-radius: var(--radius-sm);
+        }
+
+        .rounded-lg {
+            border-radius: var(--radius-lg);
+        }
+
+        .shadow {
+            box-shadow: var(--shadow);
+        }
+
+        .shadow-sm {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .shadow-lg {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .w-full {
+            width: 100%;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+
+        /* ========== Buttons ========== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.875rem;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--brand-red);
+            color: white;
+            border-color: var(--brand-red);
+        }
+
+        .btn-primary:hover {
+            background: var(--brand-red-dark);
+            border-color: var(--brand-red-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--brand-navy);
+            color: white;
+            border-color: var(--brand-navy);
+        }
+
+        .btn-secondary:hover {
+            background: var(--brand-navy-dark);
+            border-color: var(--brand-navy-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-green {
+            background: var(--brand-green);
+            color: white;
+            border-color: var(--brand-green);
+        }
+
+        .btn-green:hover {
+            background: var(--brand-green-dark);
+            border-color: var(--brand-green-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-blue {
+            background: var(--brand-blue);
+            color: white;
+            border-color: var(--brand-blue);
+        }
+
+        .btn-blue:hover {
+            background: var(--brand-blue-dark);
+            border-color: var(--brand-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--brand-navy);
+            border-color: var(--brand-navy);
+        }
+
+        .btn-outline:hover {
+            background: var(--brand-navy);
+            color: white;
+            border-color: var(--brand-navy);
+            transform: translateY(-2px);
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.8125rem;
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+        }
+
+        /* ========== Header ========== */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: white;
+            border-bottom: 3px solid var(--brand-green);
+            height: 110px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        /* Logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            height: 100%;
+            padding: 5px 0;
+        }
+
+        .logo-img {
+            height: 90px;
+            width: auto;
+            max-width: none;
+            object-fit: contain;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .logo-img:hover {
+            opacity: 0.9;
+            transform: scale(1.02);
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .language-switcher button {
+            background: transparent;
+            border: 2px solid var(--border-light);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            font-weight: 500;
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .language-switcher button:hover {
+            border-color: var(--brand-navy);
+            color: var(--brand-navy);
+        }
+
+        .language-switcher button.active {
+            background: var(--brand-navy);
+            color: white;
+            border-color: var(--brand-navy);
+        }
+
+        /* ========== Breadcrumb ========== */
+        .breadcrumb {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin: 2rem 0;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .breadcrumb a {
+            color: var(--brand-navy);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--brand-red);
+        }
+
+        .breadcrumb .separator {
+            color: var(--border-dark);
+        }
+
+        /* ========== Main Layout ========== */
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 3rem;
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ========== Article Header ========== */
+        .news-header {
+            margin-bottom: 2rem;
+        }
+
+        .news-category {
+            display: inline-block;
+            background: var(--brand-red);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 4px rgba(194, 24, 91, 0.2);
+        }
+
+        .news-title {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            color: var(--brand-navy);
+            margin-bottom: 1rem;
+            font-weight: 800;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            hyphens: auto;
+        }
+
+        .news-summary {
+            font-size: 1.25rem;
+            color: var(--text-medium);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            border-left: 4px solid var(--brand-red);
+            padding-left: 1rem;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            font-weight: 400;
+        }
+
+        .news-meta {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            font-size: 0.875rem;
+            color: var(--text-light);
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-light);
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-icon {
+            color: var(--brand-red);
+        }
+
+        /* ========== Media Container ========== */
+        .media-container {
+            margin: 2rem 0;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background-color: #000;
+            width: 100%;
+            box-shadow: var(--shadow);
+        }
+
+        .news-image {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: contain;
+            display: block;
+            background-color: var(--bg-light);
+        }
+
+        .news-video-container {
+            width: 100%;
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+        }
+
+        .youtube-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .media-caption {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            padding: 1rem;
+            background: var(--bg-light);
+            text-align: center;
+            font-style: italic;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* ========== News Content ========== */
+        .news-content {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 3rem;
+            width: 100%;
+            max-width: 100%;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            word-break: break-word;
+            font-family: 'Merriweather', serif;
+        }
+
+        .news-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--text-medium);
+        }
+
+        .news-content img,
+        .news-content video {
+            max-width: 100% !important;
+            height: auto !important;
+            display: block;
+            margin: 2rem auto;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .news-content iframe {
+            max-width: 100%;
+            margin: 2rem 0;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .news-content a {
+            color: var(--brand-blue);
+            text-decoration: underline;
+            word-break: break-all;
+            transition: var(--transition);
+        }
+
+        .news-content a:hover {
+            color: var(--brand-red);
+        }
+
+        .news-content h2,
+        .news-content h3 {
+            color: var(--brand-navy);
+            margin-top: 2.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            font-family: 'Merriweather', serif;
+        }
+
+        .news-content h2 {
+            font-size: 1.75rem;
+        }
+
+        .news-content h3 {
+            font-size: 1.5rem;
+        }
+
+        .news-content blockquote {
+            border-left: 4px solid var(--brand-red);
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            background-color: var(--bg-light);
+            font-style: italic;
+            color: var(--text-medium);
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        /* ========== SHARE CARD SECTION - JAMUNA.TV STYLE ========== */
+        .share-card-section {
+            margin: 3rem 0;
+            width: 100%;
+        }
+
+        #generateButtonContainer {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #shareCardContainer {
+            display: none;
+            justify-content: center;
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        /* 1080x1080 Square Share Card - Captured at High Res */
+        .share-card {
+            width: 1080px;
+            height: 1080px;
+            background: #fff;
+            overflow: hidden;
+            font-family: 'SolaimanLipi', 'Inter', sans-serif;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            /* Important: Keep scale 1 here for html2canvas */
+        }
+
+        /* WRAPPER: Holds the card and fits the screen width */
+        #shareCardWrapper {
+            width: 100%;
+            max-width: 600px;
+            /* Limits width on desktop */
+            margin: 0 auto 20px auto;
+            position: relative;
+            /* overflow: visible; <-- CHANGED to visible to prevent cutting */
+            display: none;
+            /* Hidden by default until generated */
+        }
+
+        /* CONTAINER: The actual 1080x1080 card */
+        #shareCardContainer {
+            width: 1080px;
+            height: 1080px;
+            position: absolute;
+            /* Allows us to scale it without pushing other content */
+            top: 0;
+            left: 0;
+            transform-origin: top left;
+            /* CRITICAL: Scales from top-left so it stays visible */
+            z-index: 1;
+        }
+
+        /* Ensure any generated canvas or image result is also responsive */
+        #shareCardSection canvas,
+        #shareCardSection img {
+            max-width: 100% !important;
+            height: auto !important;
+        }
+
+        /* 1. Container for the share action buttons */
+        #shareActions {
+            display: flex;
+            flex-wrap: wrap;
+            /* CRITICAL: Allows buttons to wrap to next line on small screens */
+            justify-content: center;
+            /* Centers them */
+            gap: 12px;
+            /* Space between buttons */
+            margin-top: 30px;
+            /* Space between the card and buttons */
+            padding: 0 15px 20px 15px;
+            /* Bottom padding for scrolling */
+            width: 100%;
+        }
+
+        /* 2. Style the buttons specifically for Mobile */
+        #shareActions button,
+        #shareActions .btn {
+            flex: 1 1 auto;
+            /* Allows buttons to grow to fill space */
+            min-width: 140px;
+            /* Prevents them from becoming too small */
+            padding: 14px 24px;
+            /* Larger touch target for thumbs */
+            font-size: 15px;
+            margin: 0;
+            /* Remove default margins to use gap instead */
+            white-space: nowrap;
+            /* Keeps text on one line */
+            border-radius: 10px;
+            /* Softer edges */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        /* 3. Highlight the Download Button */
+        #shareActions .btn-primary {
+            width: 100%;
+            /* Make the main download button full width on mobile */
+            max-width: 400px;
+            /* But not too wide on desktop */
+            background-color: #a70000;
+            /* Matching branch color */
+            border-color: #a70000;
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(167, 0, 0, 0.3);
+        }
+
+        #shareActions .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        /* Image Section (Top) */
+        .share-card-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 720px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .share-card-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Title Bar (Red) */
+        .share-card-title-bar {
+            background-color: #a70000;
+            color: #fff;
+            min-height: 280px;
+            height: auto;
+            padding: 30px 40px 20px 40px;
+            /* Balanced padding */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .share-card-title {
+            color: #ffffff !important;
+            font-size: 46px;
+            line-height: 1.25;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+            font-family: 'SolaimanLipi', sans-serif !important;
+        }
+
+
+
+        .share-card-social-bar {
+            background: #4a0000;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            /* Match title bar padding for alignment */
+            color: #fff;
+            position: relative;
+        }
+
+        /* Guide Implementation: Flexible Logo Scaling */
+        .share-card-logo {
+            max-height: 70px;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain;
+            display: block;
+            background: #fff;
+            padding: 5px 15px;
+            border-radius: 4px;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .social-separator {
+            color: #a70000;
+            font-size: 24px;
+            margin: 0 5px;
+        }
+
+        .social-item.brand-logo {
+            gap: 12px;
+        }
+
+        .social-item.brand-logo img {
+            height: 45px;
+            width: auto;
+            border-radius: 4px;
+        }
+
+        .social-item .brand-name {
+            font-weight: 800;
+            font-size: 30px;
+            letter-spacing: -0.5px;
+        }
+
+        .social-item i.fa-play,
+        .social-item i.fa-facebook-f,
+        .social-item i.fa-youtube {
+            background: #fff;
+            color: #231f20;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 18px;
+        }
+
+
+
+
+
+
+        /* Ensure images load with proper CORS */
+        .share-card-image-wrapper img {
+            background-color: #f0f0f0;
+        }
+
+        /* ========== Author Section ========== */
+        .author-section {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin: 3rem 0;
+            border-left: 4px solid var(--brand-red);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .author-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-blue) 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            border: 3px solid white;
+            box-shadow: var(--shadow);
+        }
+
+        .author-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+            color: var(--brand-navy);
+        }
+
+        .author-info p {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        .author-bio {
+            font-size: 0.9375rem;
+            color: var(--text-medium);
+            line-height: 1.6;
+            margin-top: 1rem;
+        }
+
+        /* ========== Action Bar ========== */
+        .action-bar {
+            padding: 1.5rem 0;
+            margin: 2rem 0;
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        /* ========== Sidebar Widgets ========== */
+        .sidebar {
+            display: block;
+        }
+
+        .sidebar-widget {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .widget-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid var(--brand-green);
+            padding-bottom: 0.75rem;
+            color: var(--brand-navy);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Trending Items */
+        .trending-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .trending-item {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-light);
+            transition: var(--transition);
+        }
+
+        .trending-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .trending-item:hover {
+            background-color: rgba(139, 195, 74, 0.05);
+            transform: translateX(5px);
+        }
+
+        .trending-link {
+            display: flex;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--text-dark);
+            align-items: flex-start;
+        }
+
+        .trending-number {
+            background: var(--bg-light);
+            color: var(--brand-red);
+            min-width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .trending-item:hover .trending-number {
+            background: var(--brand-red);
+            color: white;
+            border-color: var(--brand-red);
+            transform: scale(1.1);
+        }
+
+        .trending-content {
+            flex: 1;
+        }
+
+        .trending-text {
+            font-weight: 600;
+            font-size: 0.9375rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .trending-item:hover .trending-text {
+            color: var(--brand-red);
+        }
+
+        .trending-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.75rem;
+            color: var(--text-light);
+        }
+
+        .trending-category {
+            background: rgba(139, 195, 74, 0.1);
+            color: var(--brand-green);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Categories */
+        .category-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .category-tag {
+            padding: 0.5rem 1rem;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .category-tag:hover {
+            background: var(--brand-green);
+            color: white;
+            border-color: var(--brand-green);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Newsletter Widget */
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .newsletter-form p {
+            font-size: 0.9rem;
+            color: var(--text-medium);
+            margin-bottom: 0.5rem;
+        }
+
+        .newsletter-form input {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            transition: var(--transition);
+            color: var(--text-dark);
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .newsletter-form input:focus {
+            border-color: var(--brand-navy);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(13, 71, 161, 0.1);
+        }
+
+        .newsletter-form .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ========== Related News ========== */
+        .related-news {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 3px solid var(--brand-green);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            color: var(--brand-navy);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 3px solid var(--brand-green);
+            font-weight: 800;
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--brand-red);
+            border-radius: 2px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        /* ========== Loading & Error States ========== */
+        .loading {
+            text-align: center;
+            padding: 3rem 0;
+            color: var(--text-light);
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--border-light);
+            border-top: 4px solid var(--brand-red);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .error {
+            text-align: center;
+            padding: 3rem;
+            background: rgba(244, 67, 54, 0.1);
+            border-radius: var(--radius);
+            color: #f44336;
+            border: 1px solid rgba(244, 67, 54, 0.2);
+            margin: 2rem 0;
+        }
+
+        .error h3 {
+            color: #f44336;
+            margin-bottom: 1rem;
+        }
+
+        /* ========== FOOTER - EXACTLY MATCHING INDEX PAGE ========== */
+        .footer {
+            background: linear-gradient(135deg, var(--footer-bg) 0%, var(--footer-dark) 100%);
+            color: var(--footer-text);
+            padding: 50px 0 20px;
+            margin-top: 50px;
+            border-top: 3px solid var(--brand-green);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--brand-red);
+            display: inline-block;
+            color: white;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--footer-text-light);
+            text-decoration: none;
+            font-size: 14px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            font-size: 12px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .social-link {
+            width: 35px;
+            height: 35px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--brand-red);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 13px;
+            color: white;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        .footer-bottom p {
+            margin: 5px 0;
+            line-height: 1.6;
+            color: white;
+        }
+
+        /* Footer Contact Info */
+        .footer-contact-info {
+            margin-top: 10px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: var(--footer-text-light);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .contact-item i {
+            color: var(--brand-green);
+            margin-top: 3px;
+        }
+
+        .contact-label {
+            font-weight: 600;
+            color: white;
+            min-width: 80px;
+        }
+
+        /* Newsletter in footer */
+        .newsletter-form-footer {
+            margin-top: 15px;
+        }
+
+        .newsletter-form-footer input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .newsletter-form-footer input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .newsletter-form-footer button {
+            width: 100%;
+            padding: 12px;
+            background: var(--brand-red);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .newsletter-form-footer button:hover {
+            background: var(--brand-red-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--brand-red);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(194, 24, 91, 0.3);
+        }
+
+        .back-to-top.visible {
+            display: flex;
+        }
+
+        /* ========== Responsive Design ========== */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .sidebar {
+                margin-top: 2rem;
+            }
+
+            .news-title {
+                font-size: 2rem;
+            }
+
+            .logo-img {
+                height: 75px;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            .header {
+                height: auto;
+                min-height: 90px;
+                padding: 0.5rem 0;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 0;
+            }
+
+            .logo-img {
+                height: 60px;
+            }
+
+            .news-title {
+                font-size: 1.75rem;
+            }
+
+            .news-summary {
+                font-size: 1.125rem;
+            }
+
+            .news-content {
+                font-size: 1rem;
+            }
+
+            .action-bar {
+                flex-direction: column;
+            }
+
+            .share-buttons {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .trending-link {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .trending-number {
+                align-self: flex-start;
+            }
+
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 25px;
+            }
+
+            .footer-column h3 {
+                border-bottom: 2px solid var(--brand-red);
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .contact-item {
+                justify-content: center;
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .news-title {
+                font-size: 1.5rem;
+            }
+
+            .news-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .author-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .news-category {
+                font-size: 0.6875rem;
+            }
+
+            .trending-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.25rem;
+            }
+
+            .logo-img {
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="navbar">
+                <a href="index.html" class="logo">
+                    <img src="logo/news.png" class="logo-img" alt="NewsPortal">
+                </a>
+                <div class="language-switcher">
+                    <button id="langEn" onclick="switchLanguage('en')" class="active">
+                        <i class="fas fa-globe"></i> <span data-i18n="english">EN</span>
+                    </button>
+                    <button id="langBn" onclick="switchLanguage('bn')">
+                        <i class="fas fa-globe"></i> <span data-i18n="bangla">বাংলা</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <nav class="breadcrumb">
+            <a href="index.html"><i class="fas fa-home"></i> <span data-i18n="home">Home</span></a>
+            <span class="separator">/</span>
+            <span id="breadcrumbCategory" data-i18n="news">News</span>
+            <span class="separator">/</span>
+            <span data-i18n="article">Article</span>
+        </nav>
+        <div class="main-container">
+            <div class="main-content">
+                <div id="loading" class="loading">
+                    <div class="spinner"></div>
+                    <h3 data-i18n="loading_article">Loading News Article</h3>
+                    <p data-i18n="please_wait">Please wait while we fetch the full story</p>
+                </div>
+                <article id="newsDetail" style="display: none;">
+                    <header class="news-header">
+                        <span class="news-category" id="newsCategory">General</span>
+                        <h1 class="news-title" id="newsTitle">News Title</h1>
+                        <p class="news-summary" id="newsSummary">News summary will appear here...</p>
+                        <div class="news-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-user meta-icon"></i>
+                                <strong data-i18n="by">By</strong> <span id="newsAuthor">Author Name</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-calendar meta-icon"></i>
+                                <strong data-i18n="published">Published</strong> <span id="newsDate">Date</span>
+                            </div>
+                        </div>
+                    </header>
+                    <div id="mediaContainer" class="media-container" style="display: none;">
+                        <div id="imageContainer" class="news-image-container" style="display: none;">
+                            <img id="newsImage" class="news-image" alt="News Image">
+                        </div>
+                        <div id="videoContainer" class="news-video-container" style="display: none;">
+                            <!-- YouTube iframe will be inserted here -->
+                        </div>
+                        <div class="media-caption" id="mediaCaption"></div>
+                    </div>
+                    <div class="news-content" id="newsContent">
+                        <p data-i18n="loading_content">News content will be loaded here...</p>
+                    </div>
+
+                    <!-- Facebook Embedded Comments -->
+                    <div id="fb-comments-section"
+                        style="margin-top: 2rem; padding: 1.5rem; background: var(--bg-light); border-radius: var(--radius);">
+                        <h3 class="bengali-text"
+                            style="font-size: 1.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--brand-red); display: inline-block;">
+                            মন্তব্য সমূহ</h3>
+                        <div class="fb-comments" id="fbComments" data-href="https://globaltimesbd.com" data-width="100%"
+                            data-numposts="5"></div>
+                    </div>
+
+                    <!-- SHARE CARD SECTION - JAMUNA.TV STYLE -->
+                    <section class="share-card-section" id="shareCardSection" style="display: none;">
+                        <h3 class="section-title" style="margin-bottom: 1rem;" data-i18n="share_this_article">Share This
+                            Article</h3>
+
+                        <div id="generateButtonContainer" class="generate-button-container">
+                            <button class="btn btn-primary" onclick="generateShareCard()">
+                                <i class="fas fa-magic"></i> <span data-i18n="generate_photo">Generate Photo</span>
+                            </button>
+                        </div>
+
+                        <div id="shareCardWrapper">
+                            <div id="shareCardContainer">
+                                <div class="share-card" id="shareCard">
+                                    <!-- Top Image Section -->
+                                    <div class="share-card-image-wrapper">
+                                        <img id="shareCardImage" crossorigin="anonymous" src="" alt="News Image">
+                                    </div>
+
+                                    <!-- Red Title Section -->
+                                    <div class="share-card-title-bar">
+                                        <h2 id="shareCardTitle" class="share-card-title"
+                                            style="color: #ffffff; margin-bottom: 20px; width: 100%;">আমিরাতকে ৫ উইকেটে
+                                            হারিয়ে সুপার
+                                            এইটের আশা বাঁচিয়ে রাখল আফগানিস্তান</h2>
+
+                                        <!-- Bottom Row: CTA (Centered) + Date (Right) -->
+                                        <div
+                                            style="width: 100%; position: relative; margin-top: auto; display: flex; justify-content: center; align-items: baseline;">
+                                            <span id="shareCardCTA"
+                                                style="font-size: 26px; color: #ffffff; font-weight: 700; font-family: 'SolaimanLipi', sans-serif; text-shadow: 1px 1px 2px rgba(0,0,0,0.3); text-align: center;">বিস্তারিত
+                                                খবর কমেন্টে 👇</span>
+                                            <span id="shareCardDateText"
+                                                style="position: absolute; right: 0; bottom: 0; font-size: 22px; opacity: 0.9; font-weight: 600; color: #fff;">১৬
+                                                ফেব্রুয়ারি ২০২৪</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Dark Social Section -->
+                                    <div class="share-card-social-bar">
+                                        <div class="social-item">
+                                            <img src="logo/news.png" alt="Logo" class="share-card-logo">
+                                        </div>
+                                        <div class="social-item"
+                                            style="margin-left: auto; display: flex; gap: 30px; align-items: center;">
+                                            <div style="display: flex; align-items: center; gap: 10px; color: #fff;">
+                                                <i class="fab fa-facebook-f"
+                                                    style="background:#fff; color:#4a0000; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px;"></i>
+                                                <span
+                                                    style="font-size: 20px; font-weight: 600;">globaltimesbd24.com</span>
+                                            </div>
+                                            <div style="display: flex; align-items: center; gap: 10px; color: #fff;">
+                                                <i class="fab fa-youtube"
+                                                    style="background:#fff; color:#4a0000; width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px;"></i>
+                                                <span style="font-size: 20px; font-weight: 600;">globaltimesbd24</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div><!-- end shareCardContainer -->
+                        </div><!-- end shareCardWrapper -->
+
+                        <div id="shareActions">
+                            <button class="btn btn-primary" onclick="downloadCardImage(this)">
+                                <i class="fas fa-download"></i> <span data-i18n="download_image">Download Image</span>
+                            </button>
+                            <button class="btn btn-green" onclick="shareViaWhatsApp()">
+                                <i class="fab fa-whatsapp"></i> <span data-i18n="share_whatsapp">Share on
+                                    WhatsApp</span>
+                            </button>
+                            <button class="btn btn-blue" onclick="shareViaFacebook()">
+                                <i class="fab fa-facebook"></i> <span data-i18n="share_facebook">Share on
+                                    Facebook</span>
+                            </button>
+                        </div>
+                    </section>
+
+                    <div class="author-section">
+                        <div class="author-header">
+                            <div class="author-avatar" id="authorAvatar">A</div>
+                            <div class="author-info">
+                                <h3 id="authorName">Author Name</h3>
+                                <p id="authorRole">News Reporter</p>
+                            </div>
+                        </div>
+                        <p class="author-bio" id="authorBio">Reporter bio...</p>
+                        <div class="social-links" style="margin-top: 16px;">
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <div class="action-bar">
+                        <div class="share-buttons">
+                            <button class="btn btn-primary" onclick="shareViaFacebook()">
+                                <i class="fab fa-facebook"></i> <span data-i18n="share">Share</span>
+                            </button>
+                            <button class="btn btn-green" onclick="shareViaWhatsApp()">
+                                <i class="fab fa-whatsapp"></i> <span data-i18n="share">Share</span>
+                            </button>
+                            <button class="btn btn-blue" onclick="shareViaTwitter()">
+                                <i class="fab fa-twitter"></i> <span data-i18n="share">Tweet</span>
+                            </button>
+                            <button class="btn btn-secondary" onclick="copyLink()">
+                                <i class="fas fa-link"></i> <span data-i18n="copy_link">Copy Link</span>
+                            </button>
+                            <button class="btn btn-outline" onclick="bookmarkArticle()">
+                                <i class="fas fa-bookmark"></i> <span data-i18n="bookmark">Bookmark</span>
+                            </button>
+                        </div>
+                        <button class="btn btn-secondary" onclick="goBack()">
+                            <i class="fas fa-arrow-left"></i> <span data-i18n="back">Back</span>
+                        </button>
+                    </div>
+                </article>
+                <section class="related-news" id="relatedNews" style="display: none;">
+                    <h2 class="section-title" data-i18n="more_from_category">More From This Category</h2>
+                    <div class="related-grid" id="relatedGrid"></div>
+                </section>
+                <div id="error" class="error" style="display: none;">
+                    <h3><i class="fas fa-exclamation-triangle"></i> <span data-i18n="unable_to_load">Unable to
+                            Load</span></h3>
+                    <p id="errorMessage" data-i18n="loading_error">We're having trouble loading this story.</p>
+                    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="loadNewsDetail()"><span data-i18n="try_again">Try
+                                Again</span></button>
+                        <button class="btn btn-secondary" onclick="goBack()"><span data-i18n="go_home">Go
+                                Home</span></button>
+                    </div>
+                </div>
+            </div>
+            <aside class="sidebar" id="sidebar" style="display: none;">
+                <div class="sidebar-widget">
+                    <h3 class="widget-title"><i class="fas fa-fire"></i> <span data-i18n="trending_now">Trending
+                            Now</span></h3>
+                    <ul class="trending-list" id="trendingList">
+                        <li class="trending-item">
+                            <a href="#" class="trending-link">
+                                <span class="trending-number">1</span>
+                                <div class="trending-content">
+                                    <div class="trending-text" data-i18n="loading_trending">Loading trending news...
+                                    </div>
+                                    <div class="trending-meta">
+                                        <span class="trending-category" data-i18n="general">General</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="sidebar-widget">
+                    <h3 class="widget-title"><i class="fas fa-tags"></i> <span data-i18n="categories">Categories</span>
+                    </h3>
+                    <div class="category-list" id="categoryList"></div>
+                </div>
+                <div class="sidebar-widget">
+                    <h3 class="widget-title"><i class="fas fa-bell"></i> <span data-i18n="newsletter">Newsletter</span>
+                    </h3>
+                    <p style="margin-bottom: 10px; color: var(--text-light); font-size: 14px;"
+                        data-i18n="newsletter_desc">Get latest news delivered to your inbox.</p>
+                    <div class="newsletter-form">
+                        <input type="email" id="newsletterEmail" data-i18n-placeholder="your_email"
+                            placeholder="Your email address">
+                        <button class="btn btn-primary" onclick="subscribeNewsletter()">
+                            <i class="fas fa-paper-plane"></i> <span data-i18n="subscribe">Subscribe</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <!-- FOOTER EXACTLY MATCHING INDEX PAGE -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 class="bengali-text" data-i18n="Contact Information">যোগাযোগের তথ্য</h3>
+                    <div class="footer-contact-info">
+                        <div class="contact-item">
+                            <div class="contact-label bengali-text" data-i18n="Editor & Publisher">সম্পাদক ও প্রকাশক:
+                            </div>
+                            <div class="bengali-text">মোঃ মিরাজ হোসেন </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-label bengali-text" data-i18n="News Email">খবর:</div>
+                            <div class="bengali-text">gtbd.info@gmail.com</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-label bengali-text" data-i18n="Address">ঠিকানা:</div>
+                            <div class="bengali-text">নয়া পল্টন, ঢাকা ১০০০</div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1AKn1yxAJK/" class="social-link"
+                            onclick="handleFooterLink('Facebook')"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" onclick="handleFooterLink('Twitter')"><i
+                                class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" onclick="handleFooterLink('Instagram')"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://youtube.com/@globaltimesbd24?si=QcvwRds6fVx9fERR" class="social-link"
+                            onclick="handleFooterLink('YouTube')"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3 class="bengali-text" data-i18n="Quick Links">দ্রুত লিঙ্ক</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html?category=Politics" data-i18n="politics" class="bengali-text"><i
+                                    class="fas fa-newspaper"></i> রাজনীতি</a></li>
+                        <li><a href="index.html?category=Business" data-i18n="business" class="bengali-text"><i
+                                    class="fas fa-chart-line"></i> ব্যবসা</a></li>
+                        <li><a href="index.html?category=Technology" data-i18n="technology" class="bengali-text"><i
+                                    class="fas fa-laptop-code"></i> প্রযুক্তি</a></li>
+                        <li><a href="index.html?category=Sports" data-i18n="sports" class="bengali-text"><i
+                                    class="fas fa-football-ball"></i> খেলাধুলা</a></li>
+                        <li><a href="index.html?category=Entertainment" data-i18n="entertainment"
+                                class="bengali-text"><i class="fas fa-film"></i> বিনোদন</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="bengali-text" data-i18n="Legal">আইনগত</h3>
+                    <ul class="footer-links">
+                        <li><a href="#privacy" data-i18n="privacy_policy" class="bengali-text"><i
+                                    class="fas fa-shield-alt"></i> গোপনীয়তা নীতি</a></li>
+                        <li><a href="#terms" data-i18n="terms_of_service" class="bengali-text"><i
+                                    class="fas fa-file-contract"></i> সেবার শর্তাবলী</a></li>
+                        <li><a href="#cookies" data-i18n="cookie_policy" class="bengali-text"><i
+                                    class="fas fa-cookie-bite"></i> কুকি নীতি</a></li>
+                        <li><a href="#contact" data-i18n="contact" class="bengali-text"><i class="fas fa-envelope"></i>
+                                যোগাযোগ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="bengali-text" data-i18n="Newsletter">নিউজলেটার</h3>
+                    <p style="color: var(--footer-text-light); margin-bottom: 10px; font-size: 14px;"
+                        class="bengali-text" data-i18n="newsletter_desc">আপনার ইনবক্সে সর্বশেষ খবর পান।</p>
+                    <div class="newsletter-form-footer">
+                        <input type="email" id="footerNewsletterEmail" placeholder="আপনার ইমেল ঠিকানা"
+                            data-i18n-placeholder="আপনার ইমেল ঠিকানা" class="bengali-text">
+                        <button type="button" class="btn bengali-text" onclick="subscribeNewsletterFooter()"
+                            data-i18n="Subscribe">সাবস্ক্রাইব করুন</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="bengali-text">&copy; 2024 GLOBAL TIMES BD. <span data-i18n="all_rights_reserved">সব অধিকার
+                        সংরক্ষিত।</span></p>
+                <p class="bengali-text" data-i18n="independent_journalism">একটি সচেতন সমাজের জন্য স্বাধীন সাংবাদিকতা</p>
+            </div>
+        </div>
+    </footer>
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // ====================================================================
+        // OPTIMIZED NEWS DETAILS PAGE - FAST LOADING
+        // ====================================================================
+        const API_BASE_URL = 'https://globaltimesbd.com/api';
+        const BACKEND_BASE_URL = 'https://globaltimesbd.com';
+        let currentNewsId = null;
+        let currentLang = localStorage.getItem('selectedLang') || 'bn';
+
+        // Cache system for faster loading
+        const newsCache = new Map();
+        const sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+
+        // Performance monitoring
+        const performance = {
+            startTimes: {},
+            start(label) {
+                this.startTimes[label] = Date.now();
+            },
+            end(label) {
+                const endTime = Date.now();
+                const startTime = this.startTimes[label];
+                if (startTime) {
+                    console.log(`⏱️ ${label}: ${(endTime - startTime)}ms`);
+                    delete this.startTimes[label];
+                }
+            }
+        };
+
+        // ============================
+        // TRANSLATION SYSTEM
+        // ============================
+        const translations = {
+            'en': {
+                'home': 'Home',
+                'news': 'News',
+                'article': 'Article',
+                'loading_article': 'Loading News Article',
+                'please_wait': 'Please wait while we fetch the full story',
+                'by': 'By',
+                'published': 'Published',
+                'share_this_article': 'Share This Article',
+                'generate_photo': 'Generate Photo',
+                'download_image': 'Download Image',
+                'share_whatsapp': 'Share on WhatsApp',
+                'share_facebook': 'Share on Facebook',
+                'share': 'Share',
+                'copy_link': 'Copy Link',
+                'bookmark': 'Bookmark',
+                'back': 'Back',
+                'more_from_category': 'More From This Category',
+                'unable_to_load': 'Unable to Load',
+                'loading_error': "We're having trouble loading this story.",
+                'try_again': 'Try Again',
+                'go_home': 'Go Home',
+                'trending_now': 'Trending Now',
+                'article_bookmarked': 'Article bookmarked!',
+                'link_copied': 'Link copied to clipboard!',
+                'no_news_specified': 'No news ID specified',
+                'video_content': 'Video Content',
+                'recent': 'Recent',
+                'general': 'General',
+                'staff_writer': 'Staff Writer',
+                'no_trending_news': 'No trending news available',
+                'failed_to_load_trending': 'Failed to load trending news'
+            },
+            'bn': {
+                'home': 'হোম',
+                'news': 'খবর',
+                'article': 'প্রতিবেদন',
+                'loading_article': 'সংবাদটি লোড হচ্ছে',
+                'please_wait': 'অনুগ্রহ করে অপেক্ষা করুন',
+                'by': 'লিখেছেন',
+                'published': 'প্রকাশিত',
+                'share_this_article': 'এই প্রতিবেদনটি শেয়ার করুন',
+                'generate_photo': 'কার্ড তৈরি করুন',
+                'download_image': 'ডাউনলোড ইমেজ',
+                'share_whatsapp': 'হোয়াটসঅ্যাপে শেয়ার',
+                'share_facebook': 'ফেসবুকে শেয়ার',
+                'share': 'শেয়ার',
+                'copy_link': 'লিঙ্ক কপি',
+                'bookmark': 'বুকমার্ক',
+                'back': 'ফিরে যান',
+                'more_from_category': 'এই বিভাগ থেকে আরও',
+                'unable_to_load': 'লোড করা সম্ভব হচ্ছে না',
+                'loading_error': 'সংবাদটি লোড করতে সমস্যা হচ্ছে',
+                'try_again': 'আবার চেষ্টা করুন',
+                'go_home': 'হোমে ফিরে যান',
+                'trending_now': 'এখন যা ট্রেন্ডিং',
+                'article_bookmarked': 'নিবন্ধটি বুকমার্ক করা হয়েছে!',
+                'link_copied': 'লিঙ্কটি কপি করা হয়েছে!',
+                'no_news_specified': 'কোন আইডি পাওয়া যায়নি',
+                'video_content': 'ভিডিও কন্টেন্ট',
+                'recent': 'সাম্প্রতিক',
+                'general': 'সাধারণ',
+                'staff_writer': 'স্টাফ রিপোর্টার',
+                'no_trending_news': 'কোন ট্রেন্ডিং খবর নেই',
+                'failed_to_load_trending': 'ট্রেন্ডিং খবর লোড করা সম্ভব হয়নি'
+            }
+        };
+
+        function translate(key) {
+            return translations[currentLang] && translations[currentLang][key] || key;
+        }
+
+        function translatePage() {
+            // Translate all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                const translation = translate(key);
+                element.textContent = translation;
+            });
+
+            // Translate placeholder attributes
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                const translation = translate(key);
+                element.placeholder = translation;
+            });
+
+            // Update document title
+            document.title = translate('article') + ' - GLOBAL TIMES BD';
+
+            // Update language button active states
+            document.getElementById('langEn').classList.toggle('active', currentLang === 'en');
+            document.getElementById('langBn').classList.toggle('active', currentLang === 'bn');
+
+            // Add/remove language class to body
+            document.body.classList.remove('bengali-lang', 'english-lang');
+            if (currentLang === 'bn') {
+                document.body.classList.add('bengali-lang');
+            } else {
+                document.body.classList.add('english-lang');
+            }
+        }
+
+        // Language switching function
+        function switchLanguage(lang) {
+            if (lang === 'bn' || lang === 'en') {
+                currentLang = lang;
+                localStorage.setItem('selectedLang', lang);
+                // Translate the page first
+                translatePage();
+                // Clear cache for new language
+                newsCache.clear();
+                // Then reload the news data
+                loadNewsDetail();
+            }
+        }
+
+        // ============================
+        // META TAG MANAGEMENT FOR SOCIAL SHARING
+        // ============================
+        function updateMetaTagsForSharing(news, title, summary, imageUrl) {
+            try {
+                const currentUrl = window.location.href;
+
+                // Clean summary for meta description
+                const cleanSummary = summary ? summary.replace(/<[^>]*>/g, '') : '';
+                const metaDescription = cleanSummary.length > 160
+                    ? cleanSummary.substring(0, 157) + '...'
+                    : cleanSummary || 'Read the latest news from GLOBAL TIMES BD';
+
+                // Use the news image if available, else fallback to the newspaper logo
+                // We use getFullImageUrl to ensure it's a full absolute URL
+                const finalImageUrl = getFullImageUrl(imageUrl || news.imageUrl || news.ImageUrl);
+                const logoUrl = 'https://globaltimesbd.com/logo/news.png';
+                const shareImageUrl = finalImageUrl || logoUrl;
+
+                // Update Open Graph Meta Tags
+                const ogTitle = document.getElementById('metaOgTitle');
+                const ogDescription = document.getElementById('metaOgDescription');
+                const ogImage = document.getElementById('metaOgImage');
+                const ogUrl = document.getElementById('metaOgUrl');
+                const ogLocale = document.getElementById('metaOgLocale');
+
+                if (ogTitle) ogTitle.content = title;
+                if (ogDescription) ogDescription.content = metaDescription;
+                if (ogImage) ogImage.content = shareImageUrl;
+                if (ogUrl) ogUrl.content = currentUrl;
+                if (ogLocale) ogLocale.content = currentLang === 'bn' ? 'bn_BD' : 'en_US';
+
+                // Update og:image:type dynamically
+                const ogImageType = document.getElementById('metaOgImageType');
+                if (ogImageType) {
+                    if (shareImageUrl.toLowerCase().endsWith('.webp')) ogImageType.content = 'image/webp';
+                    else if (shareImageUrl.toLowerCase().endsWith('.jpg') || shareImageUrl.toLowerCase().endsWith('.jpeg')) ogImageType.content = 'image/jpeg';
+                    else if (shareImageUrl.toLowerCase().endsWith('.png')) ogImageType.content = 'image/png';
+                    else if (shareImageUrl.toLowerCase().endsWith('.gif')) ogImageType.content = 'image/gif';
+                }
+
+                // Update og:image:secure_url (HTTPS version of image URL)
+                const ogImageSecure = document.getElementById('metaOgImageSecure');
+                if (ogImageSecure) ogImageSecure.content = shareImageUrl;
+
+                // og:image:width & height — declare recommended 1200×630
+                const ogImageWidth = document.getElementById('metaOgImageWidth');
+                const ogImageHeight = document.getElementById('metaOgImageHeight');
+                if (ogImageWidth) ogImageWidth.content = '1200';
+                if (ogImageHeight) ogImageHeight.content = '630';
+
+                // og:image:alt — important for accessibility & Facebook
+                const ogImageAlt = document.getElementById('metaOgImageAlt');
+                if (ogImageAlt) ogImageAlt.content = title;
+
+                // Update canonical link to current URL
+                const canonicalLink = document.getElementById('canonicalLink');
+                if (canonicalLink) canonicalLink.href = currentUrl;
+
+                // Update share card footer text based on language
+                const footerText = document.getElementById('shareCardFooterText');
+                if (footerText) {
+                    footerText.textContent = currentLang === 'bn' ? 'বিস্তারিত খবর কমেন্টে 👇' : 'Read more at globaltimesbd.com';
+                    footerText.className = currentLang === 'bn' ? 'share-card-footer-bangla' : 'share-card-footer-name';
+                }
+
+                // Update Twitter Meta Tags
+                const twitterTitle = document.getElementById('metaTwitterTitle');
+                const twitterDescription = document.getElementById('metaTwitterDescription');
+                const twitterImage = document.getElementById('metaTwitterImage');
+
+                if (twitterTitle) twitterTitle.content = title;
+                if (twitterDescription) twitterDescription.content = metaDescription;
+                if (twitterImage) twitterImage.content = shareImageUrl;
+
+                // Update regular description meta tag
+                const metaDesc = document.getElementById('metaDescription');
+                if (metaDesc) metaDesc.content = metaDescription;
+
+                // Update page title
+                document.title = title + ' - GLOBAL TIMES BD';
+
+                // Update Facebook Comments box URL
+                const fbComments = document.getElementById('fbComments');
+                if (fbComments) {
+                    fbComments.setAttribute('data-href', currentUrl);
+                    // If FB SDK is already loaded, tell it to re-parse the new comments box
+                    if (window.FB) {
+                        window.FB.XFBML.parse(document.getElementById('fb-comments-section'));
+                    }
+                }
+
+                console.log('✅ Meta tags and FB comments updated:', {
+                    title: title.substring(0, 50) + '...',
+                    description: metaDescription.substring(0, 50) + '...',
+                    url: currentUrl
+                });
+            } catch (error) {
+                console.error('Error updating meta tags:', error);
+            }
+        }
+
+        // ============================
+        // OPTIMIZED UTILITY FUNCTIONS
+        // ============================
+        function getNewsIdFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            let id = urlParams.get('id');
+            if (id) return id;
+
+            // Robust check for SEO-friendly URLs: /news/123/slug or /news/123
+            const pathParts = window.location.pathname.split('/');
+            const newsIdx = pathParts.lastIndexOf('news');
+            if (newsIdx !== -1 && pathParts.length > newsIdx + 1) {
+                const potentialId = pathParts[newsIdx + 1];
+                if (/^\d+$/.test(potentialId)) {
+                    return potentialId;
+                }
+            }
+            return null;
+        }
+
+        function extractYouTubeVideoId(url) {
+            if (!url) return null;
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/,
+                /youtube\.com\/v\/([^&\n?#]+)/,
+                /youtube\.com\/shorts\/([^&\n?#]+)/,
+                /youtube\.com\/watch\?.*&v=([^&\n?#]+)/
+            ];
+            for (const pattern of patterns) {
+                const match = url.match(pattern);
+                if (match && match[1]) return match[1];
+            }
+            return null;
+        }
+
+        function getYouTubeEmbedUrl(videoId) {
+            return videoId ? `https://www.youtube.com/embed/${videoId}?rel=0` : null;
+        }
+
+        function getFullImageUrl(imageUrl) {
+            if (!imageUrl || String(imageUrl).trim() === '') {
+                return 'https://globaltimesbd.com/logo/news.png';
+            }
+
+            let path = String(imageUrl).trim();
+
+            // Already a full URL
+            if (path.startsWith('http://') || path.startsWith('https://')) {
+                return path;
+            }
+
+            // YouTube thumbnail
+            if (path.includes('img.youtube.com')) {
+                return path;
+            }
+
+            // Remove leading slashes
+            path = path.replace(/^\/+/, '');
+
+            // Handle cases where the path already includes Uploads
+            if (path.toLowerCase().includes('uploads/')) {
+                return `${BACKEND_BASE_URL}/${path}`;
+            }
+
+            // Default assumption: it's in the Images folder
+            return `${BACKEND_BASE_URL}/Uploads/Images/${path}`;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ============================
+        // OPTIMIZED API FUNCTIONS WITH CACHING
+        // ============================
+        async function apiFetch(url, options = {}) {
+            try {
+                // Check cache first
+                const cacheKey = `${url}_${currentLang}`;
+                const cachedData = newsCache.get(cacheKey);
+                if (cachedData && (Date.now() - cachedData.timestamp < 300000)) {
+                    console.log(`📦 Using cached data for: ${url}`);
+                    return cachedData.data;
+                }
+                console.log(`🌐 Fetching from API: ${url}`);
+                const response = await fetch(url, {
+                    ...options,
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json',
+                        ...options.headers
+                    }
+                });
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                const data = await response.json();
+                // Cache the successful response
+                newsCache.set(cacheKey, {
+                    data: data,
+                    timestamp: Date.now()
+                });
+                return data;
+            } catch (error) {
+                console.error('API Fetch Error:', error);
+                throw error;
+            }
+        }
+
+        // ============================
+        // SHARE CARD FUNCTIONS - HTML2CANVAS
+        // ============================
+        function generateShareCard() {
+            // Show the actions and the WRAPPER (parent of container)
+            document.getElementById('generateButtonContainer').style.display = 'none';
+            document.getElementById('shareCardWrapper').style.display = 'block';
+            document.getElementById('shareCardContainer').style.display = 'block';
+            document.getElementById('shareActions').style.display = 'flex';
+
+            // DYNAMIC SCALE & HEIGHT FIX: Apply immediately
+            resizeShareCard();
+
+            // Scroll to the share card section
+            document.getElementById('shareCardSection').scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+
+        function downloadCardImage(btnElement) {
+            const card = document.getElementById('shareCard');
+            // Support both passed-in element or query selector
+            const btn = btnElement || document.querySelector('#shareActions .btn-primary');
+
+            if (!card) return;
+
+            // Mobile/Tablet Detection
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+            // Scale management: 2x for crispness, 1.5x for older mobile performance
+            const scaleSize = isMobile ? 1.5 : 2;
+
+            // UI Feedback
+            const originalText = btn ? btn.innerHTML : '<i class="fas fa-download"></i> Download';
+            if (btn) {
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+                btn.classList.add('loading');
+                btn.disabled = true;
+            }
+
+            console.log('📸 Generating Share Card Image...');
+
+            // Improved html2canvas capture logic for high compatibility
+            const captureOptions = {
+                scale: 2, // Force higher scale for all devices to ensure quality
+                useCORS: true,
+                allowTaint: false, // Critical: If true, security errors happen on toDataURL
+                backgroundColor: '#ffffff',
+                logging: false,
+                imageTimeout: 15000,
+                onclone: (clonedDoc) => {
+                    const clonedWrapper = clonedDoc.getElementById('shareCardWrapper');
+                    const clonedContainer = clonedDoc.getElementById('shareCardContainer');
+                    const clonedCard = clonedDoc.getElementById('shareCard');
+
+                    if (clonedWrapper) {
+                        clonedWrapper.style.display = 'block';
+                        clonedWrapper.style.height = '1080px';
+                        clonedWrapper.style.width = '1080px';
+                        clonedWrapper.style.overflow = 'visible';
+                        clonedWrapper.style.position = 'absolute';
+                        clonedWrapper.style.left = '-10000px';
+                    }
+
+                    if (clonedContainer) {
+                        clonedContainer.style.display = 'block';
+                        clonedContainer.style.position = 'relative';
+                        clonedContainer.style.transform = 'none';
+                        clonedContainer.style.width = '1080px';
+                        clonedContainer.style.height = '1080px';
+                    }
+
+                    if (clonedCard) {
+                        clonedCard.style.display = 'flex';
+                        clonedCard.style.transform = 'none';
+                        clonedCard.style.boxShadow = 'none';
+                    }
+                }
+            };
+
+            // Give the browser a moment to ensure images are rendered after generateClick
+            setTimeout(() => {
+                html2canvas(card, captureOptions).then(canvas => {
+                    const fileName = `GlobalTimesBD-${currentNewsId || 'News'}.png`;
+
+                    try {
+                        // Logic 1: Try Native Sharing if on Mobile (Best for Android/iOS)
+                        if (isMobile && navigator.share && navigator.canShare) {
+                            canvas.toBlob(blob => {
+                                if (!blob) {
+                                    handleFallbackDownload(canvas, fileName);
+                                    return;
+                                }
+                                const file = new File([blob], fileName, { type: 'image/png' });
+                                const shareData = {
+                                    files: [file],
+                                    title: 'Global Times BD - Share News',
+                                };
+
+                                if (navigator.canShare(shareData)) {
+                                    navigator.share(shareData)
+                                        .then(() => {
+                                            console.log('✅ Shared via native API');
+                                            resetBtn();
+                                        })
+                                        .catch(err => {
+                                            console.warn('⚠️ Native share failed', err);
+                                            handleFallbackDownload(canvas, fileName);
+                                        });
+                                } else {
+                                    handleFallbackDownload(canvas, fileName);
+                                }
+                            }, 'image/png');
+                        } else {
+                            // Logic 2: Desktop or standard mobile browser
+                            handleFallbackDownload(canvas, fileName);
+                        }
+                    } catch (securityError) {
+                        console.error('🔒 Canvas Security Error (Likely CORS):', securityError);
+                        alert('Your browser blocked the image download due to security settings. Try taking a screenshot instead.');
+                        resetBtn();
+                    }
+                }).catch(err => {
+                    console.error('❌ html2canvas error:', err);
+                    alert('Could not generate image. Please ensure the page is fully loaded and try again.');
+                    resetBtn();
+                });
+            }, 300);
+
+            // Robust Download Fallback - FIXED FOR MOBILE
+            function handleFallbackDownload(canvas, name) {
+                try {
+                    const dataUrl = canvas.toDataURL('image/png');
+
+                    if (isMobile) {
+                        // MOBILE SOLUTION: Create a custom overlay. Native downloads are blocked on most mobile browsers.
+                        // This allows "Long Press to Save" which is 100% reliable.
+                        const overlayId = 'mobileSaveOverlay';
+                        if (document.getElementById(overlayId)) return;
+
+                        const overlay = document.createElement('div');
+                        overlay.id = overlayId;
+                        overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;';
+
+                        overlay.innerHTML = `
+                            <div style="background:white;padding:25px;border-radius:16px;max-width:450px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.5);animation: slideIn 0.3s ease-out;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                                    <h3 style="margin:0;color:#1a2b4b;font-size:18px;">Image Ready!</h3>
+                                    <button onclick="document.getElementById('${overlayId}').remove()" style="border:none;background:none;font-size:24px;color:#666;cursor:pointer;">&times;</button>
+                                </div>
+                                <p style="color:#555;margin-bottom:20px;font-size:14px;line-height:1.4;">${currentLang === 'bn' ? 'ছবিটি সেভ করতে নিচের দিকে চেপে ধরুন (Long Press)' : 'Press and hold the image below to Save to Gallery'}</p>
+                                <img src="${dataUrl}" style="width:100%;height:auto;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,0.15);margin-bottom:20px;pointer-events:auto;">
+                                <button onclick="document.getElementById('${overlayId}').remove()" style="width:100%;background:#ef4444;color:white;border:none;padding:12px;border-radius:8px;font-weight:600;font-size:16px;">Close</button>
+                            </div>
+                            <style>
+                                @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+                            </style>
+                        `;
+                        document.body.appendChild(overlay);
+                    } else {
+                        // DESKTOP: Traditional trigger
+                        triggerDirectDownload(dataUrl, name);
+                    }
+                } catch (err) {
+                    console.error('Download logic error:', err);
+                    alert('Could not export image. Please try taking a screenshot.');
+                }
+                resetBtn();
+            }
+
+            function triggerDirectDownload(url, name) {
+                const link = document.createElement('a');
+                link.download = name;
+                link.href = url;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+
+            function resetBtn() {
+                if (btn) {
+                    btn.innerHTML = originalText;
+                    btn.classList.remove('loading');
+                    btn.disabled = false;
+                }
+            }
+        }
+
+        // ============================
+        // SOCIAL MEDIA SHARE FUNCTIONS (FIXED)
+        // ============================
+
+        // 1. Helper to get the correct SEO share URL
+        // This generates: https://globaltimesbd.com/news/{id}/{slug}?lang=bn
+        // web.config routes this URL to:
+        //   - news.php (for Facebook/bots) → server-rendered OG meta tags ✅
+        //   - news-detail.html (for regular users) → SPA as normal ✅
+        function getSmartShareUrl() {
+            if (!currentNewsId) return window.location.href;
+            const titleEl = document.getElementById('newsTitle');
+            const titleText = titleEl ? titleEl.textContent : 'news';
+            const slug = slugify(titleText) || 'news';
+            const lang = currentLang || localStorage.getItem('selectedLang') || 'bn';
+            return `https://globaltimesbd.com/news/${currentNewsId}/${slug}?lang=${lang}`;
+        }
+
+        function shareViaFacebook() {
+            const shareUrl = getSmartShareUrl();
+            // Facebook works best with just the URL; it will scrape the OG tags from the URL
+            const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+            window.open(facebookUrl, '_blank', 'width=600,height=400,noopener,noreferrer');
+        }
+
+        function shareViaWhatsApp() {
+            const shareUrl = getSmartShareUrl();
+            const title = document.getElementById('newsTitle') ? document.getElementById('newsTitle').innerText : 'News';
+
+            // For WhatsApp, we include the title and the URL. 
+            // Most modern mobile WhatsApp versions will generate a preview from the URL if it's at the end.
+            const text = `*${title}*\n\nRead more: ${shareUrl}`;
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function shareViaTwitter() {
+            const shareUrl = getSmartShareUrl();
+            const title = document.getElementById('newsTitle') ? document.getElementById('newsTitle').innerText : 'News';
+
+            const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(shareUrl)}`;
+            window.open(twitterUrl, '_blank', 'width=600,height=400');
+        }
+
+        function copyLink() {
+            const shareUrl = getSmartShareUrl();
+
+            // Use Clipboard API if available
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareUrl)
+                    .then(() => {
+                        alert(translate('link_copied') || 'Link copied to clipboard!');
+                    })
+                    .catch(err => {
+                        console.error('Failed to copy: ', err);
+                        fallbackCopyTextToClipboard(shareUrl);
+                    });
+            } else {
+                fallbackCopyTextToClipboard(shareUrl);
+            }
+        }
+
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+
+            // Avoid scrolling to bottom
+            textArea.style.top = "0";
+            textArea.style.left = "0";
+            textArea.style.position = "fixed";
+
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    alert(translate('link_copied') || 'Link copied to clipboard!');
+                } else {
+                    alert('Unable to copy link');
+                }
+            } catch (err) {
+                console.error('Fallback copy failed', err);
+                alert('Unable to copy link');
+            }
+
+            document.body.removeChild(textArea);
+        }
+
+        // ============================
+        // OPTIMIZED NEWS LOADING
+        // ============================
+        async function loadNewsDetail() {
+            performance.start('loadNewsDetail');
+            const newsId = getNewsIdFromURL();
+            if (!newsId) {
+                showError(translate('no_news_specified'));
+                return;
+            }
+            currentNewsId = newsId;
+            try {
+                showLoading();
+                hideError();
+                document.getElementById('newsDetail').style.display = 'none';
+                document.getElementById('sidebar').style.display = 'none';
+                document.getElementById('shareCardSection').style.display = 'none';
+
+                // Load news data FIRST (most important)
+                const news = await apiFetch(`${API_BASE_URL}/news/${newsId}?lang=${currentLang}`);
+
+                // Display news immediately
+                displayNewsDetail(news);
+
+                // --- Improved Share Card Image Loading with Robust Fallbacks ---
+                const shareCardImg = document.getElementById('shareCardImage');
+                const imageSource = news.imageUrl || news.ImageUrl || news.image || news.Image;
+                const baseImgUrl = getFullImageUrl(imageSource);
+                const timestamp = new Date().getTime();
+                const finalImgUrl = baseImgUrl + (baseImgUrl.includes('?') ? '&' : '?') + 't=' + timestamp;
+
+                console.log('🖼️ Attempting to load Share Card Image:', finalImgUrl);
+
+                // Initial setup
+                shareCardImg.style.opacity = '0.5';
+                shareCardImg.style.transition = 'opacity 0.3s';
+
+                // Track if we've already tried falling back to non-CORS
+                let hasTriedNonCORS = false;
+
+                shareCardImg.onload = () => {
+                    console.log('✅ Share card image loaded successfully');
+                    shareCardImg.style.opacity = '1';
+                };
+
+                shareCardImg.onerror = () => {
+                    console.warn('⚠️ Image load failed with current settings, trying fallback...');
+
+                    // Step 1: Try without timestamp but keep CORS
+                    if (shareCardImg.src !== baseImgUrl && !hasTriedNonCORS) {
+                        console.log('🔄 Retrying without timestamp (CORS preserved)...');
+                        shareCardImg.src = baseImgUrl;
+                    }
+                    // Step 2: Try WITHOUT CORS (Browser will show it, even if html2canvas might struggle)
+                    else if (shareCardImg.crossOrigin === "anonymous") {
+                        console.log('🔄 Retrying WITHOUT CORS (Ensuring visibility)...');
+                        shareCardImg.crossOrigin = null;
+                        hasTriedNonCORS = true;
+                        shareCardImg.src = finalImgUrl;
+                    }
+                    // Step 3: Final fallback to site logo
+                    else {
+                        console.error('❌ All image load attempts failed, using default logo');
+                        shareCardImg.src = 'logo/news.png';
+                        shareCardImg.style.opacity = '1';
+                    }
+                };
+
+                // CRITICAL: Start the loading process
+                shareCardImg.crossOrigin = "anonymous";
+                shareCardImg.src = finalImgUrl;
+
+                // Set share card data
+                const shareCardTitle = document.getElementById('shareCardTitle');
+                if (shareCardTitle) {
+                    shareCardTitle.textContent = news.title || news.Title || 'Untitled News';
+                }
+
+                // Smart Category Translation for Share Card
+                const rawCategory = news.category?.name || news.Category?.Name || translate('general');
+                let displayCategory = rawCategory;
+
+                // Simple map for common Bangla categories in English mode
+                if (currentLang === 'en') {
+                    const categoryMap = {
+                        'সারাদেশ': 'National',
+                        'সারাদেশে': 'National',
+                        'রাজনীতি': 'Politics',
+                        'অর্থনীতি': 'Economy',
+                        'খেলাধুলা': 'Sports',
+                        'আন্তর্জাতিক': 'International',
+                        'বিনোদন': 'Entertainment',
+                        'বিজ্ঞান ও প্রযুক্তি': 'Tech'
+                    };
+                    if (categoryMap[rawCategory]) {
+                        displayCategory = categoryMap[rawCategory];
+                    }
+                }
+                const shareCardCategory = document.getElementById('shareCardCategory');
+                if (shareCardCategory) {
+                    shareCardCategory.textContent = displayCategory;
+                }
+
+                // Format date for share card
+                const dateStrForCard = news.createdAt || news.CreatedAt || news.publishedDate;
+                const formattedDateForCard = dateStrForCard ?
+                    new Date(dateStrForCard).toLocaleDateString(currentLang === 'bn' ? 'bn-BD' : 'en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    }) : translate('recent');
+
+                const shareCardDateText = document.getElementById('shareCardDateText');
+                if (shareCardDateText) {
+                    shareCardDateText.textContent = formattedDateForCard;
+                }
+
+                // Summary removed from share card
+                const shareCardDesc = document.getElementById('shareCardDescription');
+                if (shareCardDesc) {
+                    shareCardDesc.style.display = 'none';
+                    shareCardDesc.textContent = '';
+                }
+
+                // Update CTA Text based on language
+                const shareCardCTA = document.getElementById('shareCardCTA');
+                if (shareCardCTA) {
+                    shareCardCTA.textContent = currentLang === 'bn' ? 'বিস্তারিত খবর কমেন্টে 👇' : 'Full Story in Comments 👇';
+                }
+
+                // Start loading sidebar content in parallel
+                loadSidebarContent();
+
+                // Load related news in background
+                loadRelatedNews(news.category?.name);
+
+                document.getElementById('sidebar').style.display = 'block';
+                document.getElementById('shareCardSection').style.display = 'block';
+
+            } catch (error) {
+                console.error('Error loading news:', error);
+                showError(translate('loading_error'));
+            } finally {
+                hideLoading();
+                performance.end('loadNewsDetail');
+            }
+        }
+
+        function displayNewsDetail(news) {
+            console.log('Displaying news:', news);
+            // Handle both uppercase and lowercase property names
+            const title = news.title || news.Title || 'Untitled News';
+            const summary = news.summary || news.Summary || '';
+            const content = news.content || news.Content || '';
+            const category = news.category?.name || news.Category?.Name || translate('general');
+            const dateStr = news.createdAt || news.CreatedAt || news.publishedDate;
+            const imageUrl = news.imageUrl || news.ImageUrl;
+            const videoUrl = news.videoUrl || news.VideoUrl;
+
+            // Handle author data
+            let authorName = translate('staff_writer');
+            if (news.author) {
+                if (typeof news.author === 'object') {
+                    authorName = (news.author.firstName || news.author.FirstName || '') + ' ' +
+                        (news.author.lastName || news.author.LastName || '');
+                } else if (typeof news.author === 'string') {
+                    authorName = news.author;
+                }
+            } else if (news.Author) {
+                if (typeof news.Author === 'object') {
+                    authorName = (news.Author.firstName || news.Author.FirstName || '') + ' ' +
+                        (news.Author.lastName || news.Author.LastName || '');
+                } else if (typeof news.Author === 'string') {
+                    authorName = news.Author;
+                }
+            }
+            authorName = authorName.trim() || translate('staff_writer');
+
+            // Set main content
+            const newsTitle = document.getElementById('newsTitle');
+            if (newsTitle) newsTitle.textContent = title;
+
+            const newsCategory = document.getElementById('newsCategory');
+            if (newsCategory) newsCategory.textContent = category;
+
+            const newsSummary = document.getElementById('newsSummary');
+            if (newsSummary) newsSummary.textContent = summary;
+
+            // NOTE: Meta tags are fully updated later via updateAllMetaTags() call below.
+
+            function getBengaliEraDate(date, lang) {
+                if (lang !== 'bn') return '';
+                const monthsBn = ["বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন", "কার্তিক", "অগ্রহায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"];
+                const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+                let day = date.getDate();
+                let month = date.getMonth();
+                let year = date.getFullYear();
+                let bYear = year - 593;
+                if (month < 3 || (month === 3 && day < 14)) bYear -= 1;
+                const start = new Date(year, 3, 14);
+                if (date < start) start.setFullYear(year - 1);
+                let diff = Math.floor((date - start) / (1000 * 60 * 60 * 24));
+                let bMonth = 0;
+                let bDay = diff + 1;
+                const days = [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 30];
+                const isLeap = (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+                if (isLeap) days[10] = 31;
+                for (let i = 0; i < 12; i++) {
+                    if (bDay <= days[i]) { bMonth = i; break; }
+                    bDay -= days[i];
+                }
+                const toBn = (num) => num.toString().split('').map(d => banglaDigits[d]).join('');
+                return ` | ${toBn(bDay)} ${monthsBn[bMonth]} ${toBn(bYear)} বঙ্গাব্দ`;
+            }
+
+            // Format date
+            function getFormattedDate(dateStr, lang) {
+                if (!dateStr) return translate('recent');
+                const now = new Date(dateStr);
+                const monthsBn = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+                const monthsEn = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+                const daysBn = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+                const daysEn = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+                const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+
+                if (lang === 'bn') {
+                    const dayName = daysBn[now.getDay()];
+                    const day = now.getDate().toString().split('').map(d => banglaDigits[d]).join('');
+                    const month = monthsBn[now.getMonth()];
+                    const year = now.getFullYear().toString().split('').map(d => banglaDigits[d]).join('');
+                    return `${dayName}, ${day} ${month} ${year}${getBengaliEraDate(now, lang)}`;
+                } else {
+                    const dayName = daysEn[now.getDay()];
+                    const day = now.getDate();
+                    const month = monthsEn[now.getMonth()];
+                    const year = now.getFullYear();
+                    return `${dayName}, ${month} ${day}, ${year}`;
+                }
+            }
+
+            const formattedDate = getFormattedDate(dateStr, currentLang);
+            const newsDate = document.getElementById('newsDate');
+            if (newsDate) newsDate.textContent = formattedDate;
+
+            // Set breadcrumb category
+            const breadcrumbCategory = document.getElementById('breadcrumbCategory');
+            if (breadcrumbCategory) breadcrumbCategory.textContent = category;
+
+            // Handle media
+            const videoId = extractYouTubeVideoId(videoUrl);
+            const mediaContainer = document.getElementById('mediaContainer');
+            if (videoId) {
+                mediaContainer.style.display = 'block';
+                document.getElementById('videoContainer').style.display = 'block';
+                document.getElementById('imageContainer').style.display = 'none';
+                const embedUrl = getYouTubeEmbedUrl(videoId);
+                document.getElementById('videoContainer').innerHTML =
+                    `<iframe class="youtube-video" src="${embedUrl}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen frameborder="0" loading="lazy"></iframe>`;
+                document.getElementById('mediaCaption').textContent = news.imageCaption || translate('video_content');
+            } else if (imageUrl) {
+                mediaContainer.style.display = 'block';
+                document.getElementById('imageContainer').style.display = 'block';
+                document.getElementById('videoContainer').style.display = 'none';
+                const image = document.getElementById('newsImage');
+                const fullImageUrl = getFullImageUrl(imageUrl);
+                image.src = fullImageUrl;
+                image.alt = title;
+                image.loading = 'lazy';
+                image.onerror = function () {
+                    this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDAwIiBmaWxsPSIjRjBGNEY0Ii8+CiAgPHRleHQgeD0iMzAwIiB5PSIyMTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI0MCIgZmlsbD0iI0IyQkRGMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TmV3cyBJbWFnZTwvdGV4dD4KICA8dGV4dCB4PSIzMDAiIHk9IjI2MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiBmaWxsPSIjQjJCREYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5Ob3QgQXZhaWxhYmxlPC90ZXh0Pgo8L3N2Zz4=';
+                };
+                document.getElementById('mediaCaption').textContent = news.imageCaption || '';
+            } else {
+                mediaContainer.style.display = 'none';
+            }
+
+            // Content
+            document.getElementById('newsContent').innerHTML = formatContent(content);
+
+            // Author info
+            document.getElementById('authorName').textContent = authorName;
+            document.getElementById('newsAuthor').textContent = authorName;
+            document.getElementById('authorAvatar').textContent = authorName.charAt(0).toUpperCase();
+
+            // Set author role and bio if available
+            if (news.authorRole || news.AuthorRole) {
+                document.getElementById('authorRole').textContent = news.authorRole || news.AuthorRole;
+            } else {
+                document.getElementById('authorRole').textContent = translate('news_reporter');
+            }
+            if (news.authorBio || news.AuthorBio) {
+                document.getElementById('authorBio').textContent = news.authorBio || news.AuthorBio;
+            } else {
+                document.getElementById('authorBio').style.display = 'none';
+            }
+
+            // =====================================================
+            // Update ALL meta tags for the browser
+            // (crawlers get server-side HTML from the API endpoint)
+            // =====================================================
+            try {
+                const fullUrl = window.location.href;
+                const fullImgUrl = getFullImageUrl(imageUrl);
+                const rawSummary = summary || '';
+                const cleanSummary = rawSummary.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().substring(0, 160);
+
+                // Detect image MIME type from extension
+                function getImageMimeType(url) {
+                    if (!url) return 'image/png';
+                    const lower = url.toLowerCase().split('?')[0];
+                    if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) return 'image/jpeg';
+                    if (lower.endsWith('.webp')) return 'image/webp';
+                    if (lower.endsWith('.gif')) return 'image/gif';
+                    return 'image/png';
+                }
+
+                const setMeta = (selector, attr, value) => {
+                    const el = document.querySelector(selector);
+                    if (el) el.setAttribute(attr, value);
+                };
+                const ensureMeta = (attrKey, attrVal, contentVal) => {
+                    let el = document.querySelector(`meta[${attrKey}="${attrVal}"]`);
+                    if (!el) {
+                        el = document.createElement('meta');
+                        el.setAttribute(attrKey, attrVal);
+                        document.head.appendChild(el);
+                    }
+                    el.setAttribute('content', contentVal);
+                };
+
+                // Page title
+                document.title = title + ' | GLOBAL TIMES BD';
+
+                // Standard
+                setMeta('meta[name="description"]', 'content', cleanSummary);
+                setMeta('link[rel="canonical"]', 'href', fullUrl);
+
+                // Open Graph
+                ensureMeta('property', 'og:title', title);
+                ensureMeta('property', 'og:description', cleanSummary);
+                ensureMeta('property', 'og:image', fullImgUrl);
+                ensureMeta('property', 'og:image:secure_url', fullImgUrl);
+                ensureMeta('property', 'og:image:type', getImageMimeType(fullImgUrl));
+                ensureMeta('property', 'og:image:width', '1200');
+                ensureMeta('property', 'og:image:height', '630');
+                ensureMeta('property', 'og:image:alt', title);
+                ensureMeta('property', 'og:url', fullUrl);
+                ensureMeta('property', 'og:type', 'article');
+                ensureMeta('property', 'og:locale', currentLang === 'bn' ? 'bn_BD' : 'en_US');
+
+                // Article metadata
+                if (dateStr) {
+                    ensureMeta('property', 'article:published_time', new Date(dateStr).toISOString());
+                }
+
+                // Twitter Card
+                ensureMeta('name', 'twitter:title', title);
+                ensureMeta('name', 'twitter:description', cleanSummary);
+                ensureMeta('name', 'twitter:image', fullImgUrl);
+
+                console.log('✅ Meta tags updated:', { title: title.substring(0, 40), image: fullImgUrl, url: fullUrl });
+            } catch (err) {
+                console.warn('Meta tag update failed:', err);
+            }
+
+            // Initialize Facebook Comments dynamically
+            const fbComments = document.getElementById('fbComments');
+            if (fbComments) {
+                const shareUrl = window.location.href;
+                fbComments.setAttribute('data-href', shareUrl);
+
+                // Re-parse the FB widgets so the new URL is reflected
+                if (window.FB && window.FB.XFBML) {
+                    try {
+                        window.FB.XFBML.parse(document.getElementById('fb-comments-section'));
+                        console.log('✅ Facebook comments re-parsed for:', shareUrl);
+                    } catch (e) {
+                        console.warn('FB XFBML parse failed:', e);
+                    }
+                }
+            }
+
+            document.getElementById('newsDetail').style.display = 'block';
+        }
+
+        function formatContent(content) {
+            if (!content) return `<p>${translate('no_content_available')}</p>`;
+            return content
+                .split('\n')
+                .filter(p => p.trim())
+                .map(p => {
+                    p = p.trim();
+                    if (p.startsWith('# ')) return `<h2>${escapeHtml(p.substring(2))}</h2>`;
+                    if (p.startsWith('## ')) return `<h3>${escapeHtml(p.substring(3))}</h3>`;
+                    if (p.startsWith('> ')) return `<blockquote>${escapeHtml(p.substring(2))}</blockquote>`;
+                    return `<p>${escapeHtml(p)}</p>`;
+                })
+                .join('');
+        }
+
+        // URL formatting helpers
+        function slugify(text) {
+            if (!text) return "";
+            return text.toString().toLowerCase()
+                .replace(/\s+/g, '-')
+                .replace(/[^\w\u0980-\u09FF-]+/g, '')
+                .replace(/--+/g, '-')
+                .replace(/^-+/, '')
+                .replace(/-+$/, '');
+        }
+
+        function getNewsUrl(id, title, lang) {
+            const safeId = id || 0;
+            const safeLang = lang || currentLang || 'bn';
+            const safeSlug = slugify(title) || 'news';
+            return `news-detail.html?id=${safeId}&slug=${safeSlug}&lang=${safeLang}`;
+        }
+
+        // Optimized: Load related news with caching
+        async function loadRelatedNews(category) {
+            if (!category) return;
+            try {
+                const data = await apiFetch(`${API_BASE_URL}/news?category=${encodeURIComponent(category)}&pageSize=3&lang=${currentLang}`);
+                const list = (data.news || []).filter(n => {
+                    const id = n.newsId || n.id || n.NewsId;
+                    return id != currentNewsId;
+                });
+                if (list.length) {
+                    document.getElementById('relatedNews').style.display = 'block';
+                    document.getElementById('relatedGrid').innerHTML = list.map(news => {
+                        const newsId = news.newsId || news.id || news.NewsId || 0;
+                        const categoryName = news.category?.name || news.Category?.Name || translate('general');
+                        const newsTitle = news.title || news.Title || '';
+                        const newsSummary = news.summary || news.Summary || '';
+                        return `
+                <div style="border: 1px solid var(--border-light); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; cursor: pointer; transition: var(--transition); background: var(--bg-white);"
+                    onclick="location.href='${getNewsUrl(newsId, newsTitle, currentLang)}'"
+                    onmouseover="this.style.boxShadow='var(--shadow-lg)'; this.style.borderColor='var(--brand-green)';"
+                    onmouseout="this.style.boxShadow='var(--shadow-sm)'; this.style.borderColor='var(--border-light)';">
+                    <h4 style="color: var(--brand-navy); margin-bottom: 0.5rem; font-size: 1.125rem; line-height: 1.4; font-weight: 600;">${escapeHtml(newsTitle)}</h4>
+                    <p style="color: var(--text-medium); font-size: 0.9375rem; margin-bottom: 0.75rem; line-height: 1.5;">${escapeHtml(newsSummary.substring(0, 100))}...</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <small style="color: var(--brand-red); font-weight: 600; background: rgba(194, 24, 91, 0.1); padding: 0.25rem 0.75rem; border-radius: 12px;">${escapeHtml(categoryName)}</small>
+                    </div>
+                </div>
+                `;
+                    }).join('');
+                } else {
+                    document.getElementById('relatedNews').style.display = 'none';
+                }
+            } catch (e) {
+                console.error('Error loading related news:', e);
+                document.getElementById('relatedNews').style.display = 'none';
+            }
+        }
+
+        // Optimized: Load sidebar content in parallel
+        async function loadSidebarContent() {
+            try {
+                await Promise.allSettled([
+                    loadTrendingNews(),
+                    loadCategories()
+                ]);
+            } catch (error) {
+                console.error('Error loading sidebar content:', error);
+            }
+        }
+
+        // Optimized: Load trending news with caching
+        async function loadTrendingNews() {
+            try {
+                const result = await apiFetch(`${API_BASE_URL}/news?pageSize=5&lang=${currentLang}`);
+                let list = result.news || [];
+                // Sort by views for trending
+                list.sort((a, b) => {
+                    const aViews = a.views || a.viewCount || a.Views || 0;
+                    const bViews = b.views || b.viewCount || b.Views || 0;
+                    return bViews - aViews;
+                });
+                const html = list.length ? list.map((news, i) => {
+                    const newsId = news.newsId || news.id || news.NewsId || 0;
+                    const title = news.title || news.Title || 'Untitled';
+                    const category = news.category?.name || news.Category?.Name || translate('general');
+                    return `
+            <li class="trending-item">
+                <a href="news-detail.html?id=${newsId}&lang=${currentLang}" class="trending-link">
+                    <span class="trending-number">${i + 1}</span>
+                    <div class="trending-content">
+                        <div class="trending-text">${escapeHtml(title)}</div>
+                        <div class="trending-meta">
+                            <span class="trending-category">${escapeHtml(category)}</span>
+                        </div>
+                    </div>
+                </a>
+            </li>`;
+                }).join('') : `
+            <li class="trending-item">
+                <div class="trending-link">
+                    <span class="trending-number">-</span>
+                    <div class="trending-content">
+                        <div class="trending-text">${translate('no_trending_news')}</div>
+                    </div>
+                </div>
+            </li>`;
+                const trendingList = document.getElementById('trendingList');
+                if (trendingList) {
+                    trendingList.innerHTML = html;
+                }
+            } catch (e) {
+                console.error('Error loading trending news:', e);
+                document.getElementById('trendingList').innerHTML =
+                    `<li class="trending-item">
+                <div class="trending-link">
+                    <span class="trending-number">!</span>
+                    <div class="trending-content">
+                        <div class="trending-text">${translate('failed_to_load_trending')}</div>
+                    </div>
+                </div>
+            </li>`;
+            }
+        }
+
+        // Optimized: Load categories with caching
+        async function loadCategories() {
+            try {
+                const result = await apiFetch(`${API_BASE_URL}/news?pageSize=20&lang=${currentLang}`);
+                const categoriesMap = {};
+                (result.news || []).forEach(news => {
+                    const category = news.category?.name || news.Category?.Name;
+                    if (category) {
+                        categoriesMap[category] = (categoriesMap[category] || 0) + 1;
+                    }
+                });
+                const sortedCategories = Object.entries(categoriesMap)
+                    .sort(([, a], [, b]) => b - a)
+                    .slice(0, 10)
+                    .map(([category]) => category);
+                const categoryList = document.getElementById('categoryList');
+                if (categoryList) {
+                    categoryList.innerHTML = sortedCategories.length > 0 ?
+                        sortedCategories.map(c =>
+                            `<a href="index.html?category=${encodeURIComponent(c)}&lang=${currentLang}" class="category-tag">${escapeHtml(c)}</a>`
+                        ).join('') :
+                        `<span style="color: var(--text-light);">${translate('failed_to_load_categories')}</span>`;
+                }
+            } catch (e) {
+                console.error('Error loading categories:', e);
+                document.getElementById('categoryList').innerHTML =
+                    `<span style="color: var(--text-light);">${translate('failed_to_load_categories')}</span>`;
+            }
+        }
+
+        // ============================
+        // UI UTILITY FUNCTIONS
+        // ============================
+        function showLoading() {
+            const el = document.getElementById('loading');
+            if (el) el.style.display = 'block';
+        }
+        function hideLoading() {
+            const el = document.getElementById('loading');
+            if (el) el.style.display = 'none';
+        }
+        function showError(msg) {
+            const errEl = document.getElementById('errorMessage');
+            if (errEl) errEl.textContent = msg;
+            const errBox = document.getElementById('error');
+            if (errBox) errBox.style.display = 'block';
+        }
+        function hideError() {
+            const el = document.getElementById('error');
+            if (el) el.style.display = 'none';
+        }
+        function goBack() {
+            window.history.back();
+        }
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletterEmail').value;
+            if (!email || !email.includes('@')) {
+                alert(translate('enter_valid_email'));
+                return;
+            }
+            alert(translate('thank_you_for_subscribing'));
+            document.getElementById('newsletterEmail').value = '';
+        }
+        function shareNews() {
+            const shareUrl = getSmartShareUrl();
+            const title = document.title;
+            const newsTitleElement = document.getElementById('newsTitle');
+            const summary = newsTitleElement ? newsTitleElement.textContent : '';
+
+            if (navigator.share) {
+                navigator.share({
+                    title: title,
+                    text: summary,
+                    url: shareUrl
+                }).catch(err => {
+                    console.error('Browser share failed:', err);
+                    copyLink();
+                });
+            } else {
+                copyLink();
+            }
+        }
+        function bookmarkArticle() {
+            alert(translate('article_bookmarked'));
+        }
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Footer functions
+        function subscribeNewsletterFooter() {
+            const emailInput = document.getElementById('footerNewsletterEmail');
+            if (!emailInput) return;
+            const email = emailInput.value;
+            if (!email) {
+                alert('Please enter your email address');
+                return;
+            }
+            const button = document.querySelector('.newsletter-form-footer .btn');
+            if (button) {
+                const originalText = button.innerHTML;
+                button.innerHTML = `<i class="fas fa-check"></i> ${translate('Subscribed!')}`;
+                button.disabled = true;
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                    emailInput.value = '';
+                }, 2000);
+            }
+        }
+        function handleFooterLink(pageName) {
+            alert(`${pageName} page is coming soon!`);
+        }
+
+
+        // Initialize back to top button
+        window.onscroll = () => {
+            const backToTopBtn = document.getElementById('backToTop');
+            if (backToTopBtn) {
+                backToTopBtn.classList.toggle('visible', window.scrollY > 300);
+            }
+        };
+
+        // Initialize page
+        window.onload = function () {
+            // Set initial language from localStorage
+            const savedLang = localStorage.getItem('selectedLang') || 'bn';
+            if (savedLang && (savedLang === 'en' || savedLang === 'bn')) {
+                currentLang = savedLang;
+            }
+            // Translate the page first
+            translatePage();
+            // Then load news detail
+            loadNewsDetail();
+
+            // Initialize share card scale
+            resizeShareCard();
+        };
+
+        // Function to dynamically resize the generated card
+        function resizeShareCard() {
+            const wrapper = document.getElementById('shareCardWrapper');
+            const container = document.getElementById('shareCardContainer');
+
+            if (!wrapper || !container) return;
+
+            // 1. Get the width of the screen/wrapper
+            // If wrapper is hidden, we use the parent width or window width
+            const currentWidth = wrapper.parentElement ? wrapper.parentElement.offsetWidth : window.innerWidth;
+
+            // Safety check to ensure we don't scale up too much on desktop
+            const targetWidth = Math.min(currentWidth, 600);
+
+            // 2. Calculate the scale (Target Width / 1080)
+            const originalSize = 1080;
+            const scale = targetWidth / originalSize;
+
+            // 3. Apply the scale to the inner container
+            container.style.transform = `scale(${scale})`;
+
+            // 4. FIX THE CUTTING: Set the wrapper height to match the scaled card
+            wrapper.style.height = `${originalSize * scale}px`;
+
+            // 5. Update wrapper width to match exact needs (centers it properly)
+            wrapper.style.width = `${targetWidth}px`;
+        }
+
+        // Run this function whenever the window is resized
+        window.addEventListener('resize', resizeShareCard);
+
+        // Expose functions globally
+        window.switchLanguage = switchLanguage;
+        window.loadNewsDetail = loadNewsDetail;
+        window.goBack = goBack;
+        window.shareNews = shareNews;
+        window.bookmarkArticle = bookmarkArticle;
+        window.subscribeNewsletter = subscribeNewsletter;
+        window.scrollToTop = scrollToTop;
+        window.subscribeNewsletterFooter = subscribeNewsletterFooter;
+        window.handleFooterLink = handleFooterLink;
+
+        // Share card functions
+        window.generateShareCard = generateShareCard;
+        window.downloadCardImage = downloadCardImage;
+        window.shareViaWhatsApp = shareViaWhatsApp;
+        window.shareViaFacebook = shareViaFacebook;
+        window.shareViaTwitter = shareViaTwitter;
+        window.copyLink = copyLink;
+
+    </script>
+</body>
+
+</html>

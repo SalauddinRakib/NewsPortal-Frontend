@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Global Times BD - Independent journalism for a conscious society. Latest news, business, sports, and technology updates.">
+    <meta name="keywords" content="News, Bangladesh, Independent Journalism, Sports, Business, Technology">
+
+    <!-- Open Graph Default Tags -->
+    <meta property="og:title" content="Global Times BD - Independent Journalism" />
+    <meta property="og:description" content="বাংলা ভাষায় দেশ ও বিশ্বের সর্বশেষ সংবাদ, বিশ্লেষণ এবং আপডেট।" />
+    <meta property="og:image" content="https://globaltimesbd.com/logo/news.png" />
+    <meta property="og:image:secure_url" content="https://globaltimesbd.com/logo/news.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="GLOBAL TIMES BD - Independent Journalism" />
+    <meta property="og:url" content="https://globaltimesbd.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Global Times BD" />
+    <meta property="og:locale" content="bn_BD" />
+    <meta property="article:publisher" content="https://www.facebook.com/globaltimesbd" />
+
+    <!-- Twitter Default Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Global Times BD - Latest Bangla News">
+    <meta name="twitter:description" content="বাংলা ভাষায় দেশ ও বিশ্বের সর্বশেষ সংবাদ আপডেট">
+    <meta name="twitter:image" content="https://globaltimesbd.com/logo/news.png">
+    <meta name="twitter:site" content="@globaltimesbd">
+
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://globaltimesbd.com/index.html">
+
+    <title>NewsPortal — Independent Journalism</title>
+
+    <!-- Performance Optimization: Preconnect -->
+    <link rel="preconnect" href="https://fonts.maateen.me">
+    <link rel="preconnect" href="https://maxcdn.bootstrapcdn.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://ajax.googleapis.com">
+
+    <!-- Bootstrap 3 CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- SolaimanLipi Font -->
+    <link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/newspaper-layout.css">
+    <link rel="stylesheet" href="css/calendar-widget.css">
+    <link rel="stylesheet" href="css/about-developer.css">
+    <link rel="icon" href="logo/news.png" type="image/png">
+</head>
+
+<body class="bg-light">
+
+    <!-- Off-Canvas Menu -->
+    <div id="offCanvasMenu" class="off-canvas-menu">
+        <div class="menu-header">
+            <span class="close-btn">&times;</span>
+            <h3>মেনু</h3>
+        </div>
+        <ul class="menu-list" id="dynamicMenuList">
+            <!-- Dynamic categories will be loaded here -->
+            <li><a href="index.html">হোম</a></li>
+        </ul>
+    </div>
+    <div class="menu-overlay"></div>
+
+    <div id="searchOverlay" class="search-overlay">
+        <div class="search-container">
+            <span class="close-search">&times;</span>
+            <input type="text" id="mainSearchInput" placeholder="কী খুঁজতে চান? লিখুন...">
+            <button id="executeSearchBtn" class="btn btn-danger btn-lg"><i class="fa fa-search"></i> অনুসন্ধান</button>
+        </div>
+    </div>
+
+    <!-- Top Bar (Date, Weather, Language) -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="row display-flex align-items-center">
+                <div class="col-sm-8 col-xs-12">
+                    <div class="date-weather">
+                        <span id="banglaDate"><i class="fa fa-calendar"></i> লোড হচ্ছে...</span>
+                        <span id="weatherWidget"><i class="fa fa-sun-o"></i> ২৮° সে. ঢাকা</span>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-xs-12 text-right">
+                    <button class="lang-btn" id="langToggle">English</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="main-header sticky-top">
+        <div class="container">
+            <div class="row display-flex align-items-center">
+                <div class="col-xs-6 col-sm-4">
+                    <a href="index.html" class="logo-link">
+                        <img src="logo/news.png" alt="NewsPortal" class="img-responsive logo-img" width="207"
+                            height="90">
+                    </a>
+                </div>
+                <div class="col-xs-6 col-sm-8 text-right header-actions">
+                    <button id="searchBtn" class="btn btn-default icon-btn" title="Search"><i
+                            class="fa fa-search"></i></button>
+                    <button id="menuBtn" class="btn btn-default icon-btn" title="Menu"><i
+                            class="fa fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- News Ticker (Replaces Header Ad) -->
+    <div class="container mt-20">
+        <div class="news-ticker-wrapper">
+            <div class="ticker-label">শিরোনাম</div>
+            <div class="ticker-content">
+                <!-- CSS Animation instead of Marquee -->
+                <div class="ticker-scroll">
+                    <span class="ticker-item"><a href="#">সর্বশেষ সংবাদ: দেশের বিভিন্ন স্থানে বৃষ্টিপাতের
+                            সম্ভাবনা...</a></span>
+                    <span class="ticker-item"><a href="#">ব্রেকিং নিউজ: আন্তর্জাতিক বাজারে তেলের দাম কমেছে...</a></span>
+                    <span class="ticker-item"><a href="#">খেলার খবর: বাংলাদেশ ক্রিকেট দলের নতুন কোচ নিয়োগ...</a></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="container mt-20 mb-20">
+        <div class="category-tabs-wrapper">
+            <ul class="nav nav-tabs category-nav" id="categoryTabsList">
+                <!-- Dynamic category tabs will be loaded here -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main News Grid (3 Columns) -->
+    <div class="container">
+        <div class="row">
+            <!-- Left Column: Recent News List -->
+            <div class="col-md-3 border-right">
+                <div class="section-header-small">
+                    <h4>সর্বশেষ</h4>
+                </div>
+                <div id="recentNewsList" class="vertical-news-list">
+                    <!-- Dynamic Content -->
+                    <div class="text-center"><i class="fa fa-spinner fa-spin"></i> Loading...</div>
+                </div>
+            </div>
+
+            <!-- Center Column: Featured & Grid -->
+            <div class="col-md-6 border-right">
+                <div id="defaultNewsContent">
+                    <!-- Featured Hero News -->
+                    <div id="heroNews" class="hero-section mb-30">
+                        <!-- Dynamic Content -->
+                    </div>
+
+                    <!-- Sub Grid News -->
+                    <div class="row" id="subGridNews">
+                        <!-- Dynamic Content -->
+                    </div>
+                </div>
+
+                <!-- Filtered/Search Results Grid -->
+                <div id="loading" style="display:none; text-align: center; padding: 20px;">
+                    <i class="fa fa-spinner fa-spin fa-3x"></i> Loading...
+                </div>
+                <div class="row" id="newsGrid" style="display:none;">
+                    <!-- Javascript will populate this -->
+                </div>
+            </div>
+
+            <!-- Right Column: Calendar & Most Read (Ads removed) -->
+            <div class="col-md-3">
+                <!-- Calendar Widget Removed (Moved to Floating Button) -->
+
+
+                <div class="most-read-section">
+                    <h4 class="section-title-red-underline">সর্বাধিক পঠিত</h4>
+                    <ul id="mostReadList" class="numbered-list">
+                        <!-- Dynamic Content -->
+                        <li>
+                            <div class="text-center"><i class="fa fa-spinner fa-spin"></i> Loading...</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo & Interactive Section -->
+    <div class="container section-spacer">
+        <div class="row">
+            <!-- Photo Carousel -->
+            <div class="col-md-8">
+                <div class="section-header-with-bar">
+                    <h3><span class="red-bar">|</span> ছবি</h3>
+                </div>
+                <div id="photoCarousel" class="carousel slide" data-ride="carousel">
+                    <!-- Indicators -->
+                    <ol class="carousel-indicators">
+                        <li data-target="#photoCarousel" data-slide-to="0" class="active"></li>
+                        <li data-target="#photoCarousel" data-slide-to="1"></li>
+                        <li data-target="#photoCarousel" data-slide-to="2"></li>
+                    </ol>
+
+                    <!-- Wrapper for slides -->
+                    <div class="carousel-inner" role="listbox" id="photoCarouselInner">
+                        <!-- Dynamic slides will be inserted here -->
+                        <div class="item active">
+                            <div class="text-center" style="padding: 50px;">
+                                <i class="fa fa-spinner fa-spin fa-2x"></i> Loading Photos...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Controls -->
+                    <a class="left carousel-control" href="#photoCarousel" role="button" data-slide="prev">
+                        <span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>
+                        <span class="sr-only">Previous</span>
+                    </a>
+                    <a class="right carousel-control" href="#photoCarousel" role="button" data-slide="next">
+                        <span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>
+                        <span class="sr-only">Next</span>
+                    </a>
+                </div>
+                <!-- Video Section (Merged for layout optimization) -->
+                <div class="section-header-with-bar" style="margin-top: 30px;">
+                    <h3><span class="red-bar">|</span> ভিডিও</h3>
+                </div>
+                <div class="row" id="videoNewsRow">
+                    <!-- Dynamic video cards will be inserted here -->
+                    <div class="col-xs-12 text-center" style="padding: 20px;">
+                        <i class="fa fa-spinner fa-spin"></i> Loading Videos...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs & Poll -->
+            <div class="col-md-4">
+                <!-- Interactive Tabs -->
+                <div class="interactive-tabs mb-20">
+                    <ul class="nav nav-pills nav-justified" role="tablist">
+                        <li role="presentation" class="active"><a href="#tab-latest" aria-controls="home" role="tab"
+                                data-toggle="tab">সর্বশেষ</a></li>
+                        <li role="presentation"><a href="#tab-popular" aria-controls="profile" role="tab"
+                                data-toggle="tab">জনপ্রিয়</a></li>
+                        <li role="presentation"><a href="#tab-discussed" aria-controls="messages" role="tab"
+                                data-toggle="tab">আলোচিত</a></li>
+                    </ul>
+                    <div class="tab-content custom-tab-content">
+                        <div role="tabpanel" class="tab-pane active" id="tab-latest">
+                            <ul class="simple-list" id="latest-news-tab-list">
+                                <li class="text-center"><i class="fa fa-spinner fa-spin"></i> Loading...</li>
+                            </ul>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="tab-popular">
+                            <ul class="simple-list" id="popular-news-tab-list">
+                                <li class="text-center"><i class="fa fa-spinner fa-spin"></i> Loading...</li>
+                            </ul>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="tab-discussed">
+                            <ul class="simple-list" id="discussed-news-tab-list">
+                                <li class="text-center"><i class="fa fa-spinner fa-spin"></i> Loading...</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Poll -->
+                <div class="poll-widget" style="display: none;">
+                    <div class="poll-header">
+                        <h4>জনমত জরিপ</h4>
+                    </div>
+                    <div class="poll-body">
+                        <!-- Poll content will be loaded dynamically by poll.js -->
+                        <div class="text-center" style="padding: 20px;">
+                            <i class="fa fa-spinner fa-spin"></i> Loading poll...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dynamic Category Sections Container -->
+    <div id="dynamicCategorySections">
+        <!-- Category sections will be dynamically generated here -->
+    </div>
+
+    <!-- Previous 48 Hours News (Titles Only) -->
+    <div class="container section-spacer" id="previous48hNews" style="display:none;">
+        <div class="section-header-red">
+            <h4>বিগত ৭২ ঘণ্টার খবর (সর্বশেষ ২৪ ঘণ্টা ব্যতীত)</h4>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <ul class="previous-48h-list" id="previous48hList">
+                    <!-- Dynamic List Items -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 class="bengali-text" data-i18n="Contact Information">যোগাযোগের তথ্য</h3>
+                    <div class="footer-contact-info">
+                        <div class="contact-item">
+                            <div class="contact-label bengali-text" data-i18n="Editor & Publisher">সম্পাদক ও প্রকাশক:
+                            </div>
+                            <div class="bengali-text">মোঃ মিরাজ হোসেন </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-label bengali-text" data-i18n="News Email">খবর:</div>
+                            <div class="bengali-text">gtbd.info@gmail.com</div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-label bengali-text" data-i18n="Address">ঠিকানা:</div>
+                            <div class="bengali-text">নয়া পল্টন, ঢাকা ১০০০</div>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1AKn1yxAJK/" class="social-link"
+                            onclick="handleFooterLink('Facebook')" aria-label="Facebook"><i
+                                class="fa fa-facebook"></i></a>
+                        <a href="#" class="social-link" onclick="handleFooterLink('Twitter')" aria-label="Twitter"><i
+                                class="fa fa-twitter"></i></a>
+                        <a href="#" class="social-link" onclick="handleFooterLink('Instagram')"
+                            aria-label="Instagram"><i class="fa fa-instagram"></i></a>
+                        <a href="https://youtube.com/@globaltimesbd24?si=QcvwRds6fVx9fERR" class="social-link"
+                            onclick="handleFooterLink('YouTube')" aria-label="YouTube"><i
+                                class="fa fa-youtube-play"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3 class="bengali-text" data-i18n="Quick Links">দ্রুত লিঙ্ক</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html?category=Politics" data-i18n="politics" class="bengali-text"><i
+                                    class="fa fa-newspaper-o"></i> রাজনীতি</a></li>
+                        <li><a href="index.html?category=Business" data-i18n="business" class="bengali-text"><i
+                                    class="fa fa-line-chart"></i> ব্যবসা</a></li>
+                        <li><a href="index.html?category=Technology" data-i18n="technology" class="bengali-text"><i
+                                    class="fa fa-laptop"></i> প্রযুক্তি</a></li>
+                        <li><a href="index.html?category=Sports" data-i18n="sports" class="bengali-text"><i
+                                    class="fa fa-futbol-o"></i> খেলাধুলা</a></li>
+                        <li><a href="index.html?category=Entertainment" data-i18n="entertainment"
+                                class="bengali-text"><i class="fa fa-film"></i> বিনোদন</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="bengali-text" data-i18n="Legal">আইনগত</h3>
+                    <ul class="footer-links">
+                        <li><a href="#privacy" data-i18n="privacy_policy" class="bengali-text"><i
+                                    class="fa fa-shield"></i> গোপনীয়তা নীতি</a></li>
+                        <li><a href="#terms" data-i18n="terms_of_service" class="bengali-text"><i
+                                    class="fa fa-file-text-o"></i> সেবার শর্তাবলী</a></li>
+                        <li><a href="#cookies" data-i18n="cookie_policy" class="bengali-text"><i
+                                    class="fa fa-info-circle"></i> কুকি নীতি</a></li>
+                        <li><a href="#contact" data-i18n="contact" class="bengali-text"><i class="fa fa-envelope"></i>
+                                যোগাযোগ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="bengali-text" data-i18n="Newsletter">নিউজলেটার</h3>
+                    <p style="color: var(--footer-text-light); margin-bottom: 10px; font-size: 14px;"
+                        class="bengali-text" data-i18n="newsletter_desc">আপনার ইনবক্সে সর্বশেষ খবর পান।</p>
+                    <div class="newsletter-form-footer">
+                        <input type="email" id="footerNewsletterEmail" placeholder="আপনার ইমেল ঠিকানা"
+                            data-i18n-placeholder="your_email" class="bengali-text">
+                        <button type="button" class="btn bengali-text" onclick="subscribeNewsletterFooter()"
+                            data-i18n="subscribe">সাবস্ক্রাইব করুন</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-developer-credit"
+                style="text-align: center; margin-top: 20px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); color: var(--footer-text-light); font-size: 14px;">
+                <p>Developer: <strong>Salauddin Ahmed</strong> | Email: <strong>rakibchad01@gmail.com</strong></p>
+            </div>
+            <div class="footer-bottom">
+                <p class="bengali-text">&copy; 2024 GLOBAL TIMES BD. <span data-i18n="all_rights_reserved">সব অধিকার
+                        সংরক্ষিত।</span></p>
+                <p class="bengali-text" data-i18n="independent_journalism">একটি সচেতন সমাজের জন্য স্বাধীন সাংবাদিকতা</p>
+            </div>
+        </div>
+    </footer>
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fa fa-chevron-up"></i>
+    </button>
+
+    <!-- Floating Calendar Widget -->
+    <div id="floatingCalendar" class="floating-calendar minimized">
+        <div class="floating-cal-header" id="floatingCalToggle">
+            <div class="cal-header-brand">
+                <div class="calander-logo">
+                    <i class="fa fa-calendar"></i>
+                    <span>Calander</span>
+                </div>
+                <span id="floatingCalTitle" class="cal-header-date">February 2026</span>
+            </div>
+            <span class="toggle-icon"><i class="fa fa-chevron-up"></i></span>
+        </div>
+        <div class="floating-cal-body">
+            <div class="cal-nav">
+                <button id="prevMonthBtn"><i class="fa fa-chevron-left"></i></button>
+                <span id="calMonthYearDisplay" class="cal-month-display">...</span>
+                <button id="nextMonthBtn"><i class="fa fa-chevron-right"></i></button>
+            </div>
+            <div class="cal-days">
+                <div>শনি</div>
+                <div>রবি</div>
+                <div>সোম</div>
+                <div>মঙ্গল</div>
+                <div>বুধ</div>
+                <div>বৃহঃ</div>
+                <div>শুক্র</div>
+            </div>
+            <div class="cal-grid" id="floatingCalendarGrid">
+                <!-- JS generated days -->
+            </div>
+        </div>
+    </div>
+
+    <!-- About Developer Overlay -->
+    <div id="aboutDevOverlay" class="about-developer-overlay">
+        <div class="about-developer-header">
+            <span class="close-about-dev" onclick="toggleAboutDev()">&times;</span>
+            <h1>Developer's Portfolio</h1>
+            <p>Passionate about building modern web solutions</p>
+        </div>
+        <div class="about-dev-container">
+            <div class="dev-profile-grid">
+                <div class="dev-image-card">
+                    <div class="dev-profile-pic" style="background-image: url('logo/Ahmed.jpeg');"
+                        title="Salauddin Ahmed"></div>
+                </div>
+                <div class="dev-info">
+                    <h1>Salauddin Ahmed</h1>
+                    <p class="dev-tagline">Full Stack Developer | .NET Specialist</p>
+
+                    <div class="dev-section">
+                        <h2>About Me</h2>
+                        <p>I am Salauddin Ahmed, a dedicated Full Stack Developer specializing in cross-platform and
+                            enterprise-grade application development using the Microsoft technology stack and modern
+                            JavaScript frameworks. I have completed professional training in Cross Platform ASP.NET
+                            under the prestigious IsDB-BISEW IT Scholarship Programme (Round 66).</p>
+                        <p>With strong expertise in backend and frontend technologies, I design and develop scalable,
+                            secure, and performance-optimized applications.</p>
+                    </div>
+
+                    <div class="dev-section">
+                        <h2>Technical Skills</h2>
+                        <div class="skills-grid">
+                            <span class="skill-tag">ASP.NET MVC 5</span>
+                            <span class="skill-tag">ASP.NET Core</span>
+                            <span class="skill-tag">Web API</span>
+                            <span class="skill-tag">Entity Framework 6 & EF Core</span>
+                            <span class="skill-tag">ADO.NET</span>
+                            <span class="skill-tag">C#.NET</span>
+                            <span class="skill-tag">SignalR</span>
+                            <span class="skill-tag">HTML5</span>
+                            <span class="skill-tag">CSS3</span>
+                            <span class="skill-tag">Bootstrap</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">jQuery</span>
+                            <span class="skill-tag">Angular</span>
+                            <span class="skill-tag">React JS</span>
+                            <span class="skill-tag">.NET MAUI</span>
+                            <span class="skill-tag">MS SQL Server</span>
+                            <span class="skill-tag">JWT Authentication</span>
+                            <span class="skill-tag">RESTful API Integration</span>
+                        </div>
+                    </div>
+
+                    <div class="dev-section">
+                        <h2>Current Project</h2>
+                        <div class="current-project-card">
+                            <h3>Global Times BD</h3>
+                            <p>I am currently developing “Global Times BD”, a modern news portal platform built with SQL
+                                Server, ASP.NET with Entity Framework 6, Secure API Integration, and JWT Token
+                                Authentication.</p>
+                            <p>This project demonstrates my ability to build real-world, production-ready web
+                                applications with secure authentication, structured database architecture, and clean UI
+                                implementation.</p>
+                        </div>
+                    </div>
+
+                    <div class="dev-section">
+                        <h2>Professional Training & Mentorship</h2>
+                        <p>I am a proud student of the <strong>IsDB-BISEW IT Scholarship Programme (IDB)</strong> under
+                            the Cross Platform ASP.NET track.</p>
+                        <div class="mentors-list">
+                            <div class="mentor-card">
+                                <div class="mentor-img">
+                                    <img src="https://github.com/jewelmir81.png" alt="Sayed Zahidul Hassan"
+                                        onerror="this.onerror=null; this.src='logo/Sayed.jpeg';">
+                                </div>
+                                <div class="mentor-details">
+                                    <h4>Sayed Zahidul Hassan</h4>
+                                    <p>Consultant (Show & Tell Consulting)</p>
+                                    <a href="https://www.linkedin.com/in/syedzahidulhassan/" target="_blank"><i
+                                            class="fa fa-linkedin"></i> LinkedIn Profile</a>
+                                </div>
+                            </div>
+                            <div class="mentor-card">
+                                <div class="mentor-img">
+                                    <img src="logo/zakir.jpg" alt="Zakir Hossen"
+                                        onerror="this.src='https://ui-avatars.com/api/?name=Zakir+Hossen&background=8BC34A&color=fff&size=100'">
+                                </div>
+                                <div class="mentor-details">
+                                    <h4>Zakir Hossen</h4>
+                                    <p>Trainer</p>
+                                    <a href="https://www.linkedin.com/in/md-zakir-hossan-539a3830/" target="_blank"><i
+                                            class="fa fa-linkedin"></i> LinkedIn Profile</a>
+                                </div>
+                            </div>
+                        </div>
+                        <p style="margin-top: 15px;">Their mentorship has strengthened my understanding of enterprise
+                            software architecture, clean coding practices, and professional development standards.</p>
+                    </div>
+
+                    <div class="dev-section">
+                        <h2>Professional Summary</h2>
+                        <p>I am passionate about building reliable, scalable, and user-centric software solutions. My
+                            goal is to contribute to innovative organizations where I can apply my technical expertise,
+                            continuously learn emerging technologies, and deliver high-quality digital products.</p>
+                    </div>
+
+                    <div class="contact-info-dev">
+                        <div class="contact-dev-item">
+                            <i class="fa fa-map-marker"></i>
+                            <span>Agargaon, Dhaka</span>
+                        </div>
+                        <div class="contact-dev-item">
+                            <i class="fa fa-phone"></i>
+                            <span>01791564890</span>
+                        </div>
+                        <div class="contact-dev-item">
+                            <i class="fa fa-envelope"></i>
+                            <span>rakibchad01@gmail.com</span>
+                        </div>
+                        <div class="contact-dev-item social-link-item">
+                            <a href="https://www.linkedin.com/in/ahmed0101" target="_blank">
+                                <i class="fa fa-linkedin-square"></i>
+                                <span>LinkedIn Profile</span>
+                            </a>
+                        </div>
+                        <div class="contact-dev-item social-link-item">
+                            <a href="https://www.facebook.com/share/1A3h9yJqUj/?mibextid=wwXIfr" target="_blank">
+                                <i class="fa fa-facebook-square"></i>
+                                <span>Facebook Profile</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script defer src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <script defer src="js/news.js"></script>
+    <script defer src="js/poll.js"></script>
+    <script defer src="js/ui-interactions.js"></script>
+</body>
+
+</html>
